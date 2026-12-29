@@ -1,0 +1,3438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#190811" />
+  <meta name="description" content="Интерактивная презентация научного проекта по музыке: единороги и семь оттенков розового." />
+  <title>Единороги и оттенки розового в музыке — научный проект</title>
+  <meta property="og:title" content="Единороги и оттенки розового в музыке">
+  <meta property="og:image" content="https://kristina-best.github.io/unicorn-pink-music/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/unicorn-cover.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-dark: #190811;
+  --bg-dark-elev: #260d1a;
+  --bg-dark-card: rgba(255, 240, 245, 0.055);
+  --border-dark: rgba(248, 186, 197, 0.22);
+
+  --bg-light: #FFF7F9;
+  --bg-light-elev: #FFFFFF;
+  --bg-light-card: rgba(255, 255, 255, 0.88);
+  --border-light: rgba(207, 0, 93, 0.16);
+
+  --ink-light: #FFF5F8;
+  --ink-light-muted: rgba(255, 232, 240, 0.72);
+  --ink-dark: #250B18;
+  --ink-dark-muted: rgba(58, 22, 40, 0.72);
+
+  /* Exact Pinterest 7-shade palette */
+  --p1: #CF005D;
+  --p2: #DD4B75;
+  --p3: #E8738F;
+  --p4: #F198AA;
+  --p5: #F8BAC5;
+  --p6: #FDDDE2;
+  --p7: #FFFFFF;
+
+  --accent: #CF005D;
+  --accent-soft: #F8BAC5;
+  --gold: #E8C9A0;
+
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #12060d;
+  font-family: var(--font-sans);
+  color: var(--ink-light);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+/* ===== DECK CONTAINER ===== */
+.viewport {
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #12060d;
+}
+
+.stage {
+  width: 1920px;
+  height: 1080px;
+  position: relative;
+  overflow: hidden;
+  transform-origin: center center;
+  flex-shrink: 0;
+  background: var(--bg-dark);
+  box-shadow: 0 0 0 1px rgba(248, 186, 197, 0.08);
+}
+
+.deck {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 84px 88px 72px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(14px) scale(0.992);
+  transition: opacity 0.52s var(--ease-out), transform 0.52s var(--ease-out), visibility 0s linear 0.52s;
+  overflow: hidden;
+}
+
+.slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.52s var(--ease-out), transform 0.52s var(--ease-out), visibility 0s linear 0s;
+}
+
+.slide--dark {
+  background: radial-gradient(circle at 82% 18%, rgba(207, 0, 93, 0.22) 0%, rgba(25, 8, 17, 0) 48%),
+              radial-gradient(circle at 12% 88%, rgba(232, 115, 143, 0.14) 0%, rgba(25, 8, 17, 0) 44%),
+              var(--bg-dark);
+  color: var(--ink-light);
+}
+
+.slide--light {
+  background: radial-gradient(circle at 88% 14%, rgba(248, 186, 197, 0.36) 0%, rgba(255, 247, 249, 0) 46%),
+              radial-gradient(circle at 10% 85%, rgba(253, 221, 226, 0.45) 0%, rgba(255, 247, 249, 0) 44%),
+              var(--bg-light);
+  color: var(--ink-dark);
+}
+
+.slide-inner {
+  width: 100%;
+  max-width: 1264px;
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== TYPOGRAPHY ===== */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.slide--dark .eyebrow { color: var(--p5); }
+.slide--light .eyebrow { color: var(--p1); }
+
+.eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 1.5px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.title-xl {
+  font-size: 72px;
+  line-height: 1.03;
+}
+
+.title-lg {
+  font-size: 56px;
+  line-height: 1.08;
+}
+
+.title-md {
+  font-size: 38px;
+  line-height: 1.15;
+}
+
+.lead {
+  font-size: 22px;
+  line-height: 1.52;
+  font-weight: 400;
+  max-width: 720px;
+}
+
+.slide--dark .lead { color: var(--ink-light-muted); }
+.slide--light .lead { color: var(--ink-dark-muted); }
+
+.italic-accent {
+  font-style: italic;
+  font-weight: 500;
+}
+
+.slide--dark .italic-accent { color: var(--p5); }
+.slide--light .italic-accent { color: var(--p1); }
+
+.quote-big {
+  font-family: var(--font-serif);
+  font-size: 42px;
+  font-style: italic;
+  line-height: 1.24;
+  font-weight: 500;
+}
+
+/* ===== LAYOUT GRIDS ===== */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.grid-2-wide {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.grid-2-right {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* ===== CARDS ===== */
+.card {
+  border-radius: var(--radius-md);
+  padding: 28px 30px;
+  position: relative;
+}
+
+.slide--dark .card {
+  background: var(--bg-dark-card);
+  border: 1px solid var(--border-dark);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+}
+
+.slide--light .card {
+  background: var(--bg-light-card);
+  border: 1px solid var(--border-light);
+  box-shadow: 0 16px 40px rgba(130, 14, 66, 0.06);
+}
+
+.card-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+.slide--dark .card-tag {
+  background: rgba(248, 186, 197, 0.14);
+  color: var(--p5);
+}
+
+.slide--light .card-tag {
+  background: rgba(207, 0, 93, 0.09);
+  color: var(--p1);
+}
+
+.card h3 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.card p {
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.slide--dark .card p { color: var(--ink-light-muted); }
+.slide--light .card p { color: var(--ink-dark-muted); }
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 13px 24px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--p4);
+  outline-offset: 3px;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--p1), var(--p2));
+  color: #FFFFFF;
+  box-shadow: 0 10px 28px rgba(207, 0, 93, 0.36);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(207, 0, 93, 0.48);
+}
+
+.btn-ghost-dark {
+  background: rgba(255, 245, 248, 0.08);
+  color: var(--ink-light);
+  border: 1px solid rgba(248, 186, 197, 0.32);
+}
+
+.btn-ghost-dark:hover {
+  background: rgba(255, 245, 248, 0.15);
+  border-color: var(--p5);
+}
+
+.btn-ghost-light {
+  background: rgba(207, 0, 93, 0.07);
+  color: var(--p1);
+  border: 1px solid rgba(207, 0, 93, 0.26);
+}
+
+.btn-ghost-light:hover {
+  background: rgba(207, 0, 93, 0.13);
+}
+
+.btn-pearl {
+  background: #FFFFFF;
+  color: #250B18;
+  box-shadow: 0 10px 34px rgba(255, 255, 255, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+
+.btn-pearl:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgba(255, 255, 255, 0.34);
+}
+
+/* ===== PERSISTENT HUD ===== */
+.hud-top {
+  position: absolute;
+  top: 22px;
+  left: 36px;
+  right: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.hud-top > * {
+  pointer-events: auto;
+}
+
+.hud-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  transition: color 0.35s ease, background 0.35s ease, border-color 0.35s ease;
+}
+
+.hud-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 15px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.hud-pill:hover { transform: translateY(-1px); }
+.hud-pill:focus-visible { outline: 2px solid var(--p3); outline-offset: 2px; }
+
+.hud-pill.is-playing {
+  background: var(--p1) !important;
+  color: #FFFFFF !important;
+  border-color: var(--p1) !important;
+  box-shadow: 0 6px 20px rgba(207, 0, 93, 0.42);
+}
+
+.hud-icon-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  justify-content: center;
+}
+
+/* HUD light/dark adaptive theme */
+body[data-theme="dark"] .hud-brand,
+body[data-theme="dark"] .hud-pill,
+body[data-theme="dark"] .nav-btn {
+  background: rgba(38, 13, 26, 0.68);
+  color: var(--ink-light);
+  border: 1px solid rgba(248, 186, 197, 0.24);
+}
+
+body[data-theme="light"] .hud-brand,
+body[data-theme="light"] .hud-pill,
+body[data-theme="light"] .nav-btn {
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--ink-dark);
+  border: 1px solid rgba(207, 0, 93, 0.18);
+}
+
+.hud-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.nav-arrows {
+  position: absolute;
+  bottom: 18px;
+  right: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 51;
+  pointer-events: auto;
+}
+
+.nav-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-btn:hover { transform: scale(1.06); }
+.nav-btn:disabled { opacity: 0.35; cursor: default; transform: none; }
+
+.progress-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(248, 186, 197, 0.18);
+}
+
+.progress-fill {
+  height: 100%;
+  width: 5%;
+  background: linear-gradient(90deg, var(--p1), var(--p2), var(--p3), var(--p4), var(--p5), var(--p6), var(--p7));
+  transition: width 0.42s var(--ease-out);
+}
+
+/* ===== COVER SLIDE (SLIDE 1) ===== */
+.cover-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.cover-ribbon {
+  display: flex;
+  width: 300px;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 26px 0 30px;
+  box-shadow: 0 4px 18px rgba(207, 0, 93, 0.3);
+}
+
+.cover-ribbon span { flex: 1; }
+
+.cover-meta {
+  margin-top: 22px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--ink-light-muted);
+}
+
+.cover-art-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover-halo {
+  position: absolute;
+  width: 410px;
+  height: 410px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(248, 186, 197, 0.22) 0%, rgba(207, 0, 93, 0.08) 46%, rgba(25, 8, 17, 0) 72%);
+  pointer-events: none;
+}
+
+/* ===== LIVE SCHEME: SLIDE 2 (EVOLUTION) ===== */
+.ls-evo-stage {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 40px;
+  align-items: center;
+  margin-top: 18px;
+}
+
+.ls-evo-canvas {
+  position: relative;
+  background: #190811;
+  border: 1px solid rgba(207, 0, 93, 0.22);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 50px rgba(130, 14, 66, 0.08);
+  overflow: hidden;
+}
+
+.ls-evo-svg {
+  width: 100%;
+  max-width: 390px;
+  height: auto;
+}
+
+.ls-evo-badge {
+  position: absolute;
+  top: 20px;
+  left: 22px;
+  z-index: 3;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(25, 8, 17, 0.72);
+  color: var(--p5);
+  border: 1px solid rgba(248, 186, 197, 0.28);
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+.ls-evo-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ls-step-item {
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  gap: 18px;
+  align-items: center;
+  padding: 18px 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background: rgba(255, 255, 255, 0.65);
+  transition: transform 0.35s var(--ease-out), border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.ls-step-item.is-active {
+  background: #FFFFFF;
+  border-color: var(--p1);
+  transform: translateX(6px);
+  box-shadow: 0 12px 28px rgba(207, 0, 93, 0.12);
+}
+
+.ls-step-year {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--p1);
+  line-height: 1;
+}
+
+.ls-step-title {
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--ink-dark);
+  margin-bottom: 3px;
+}
+
+.ls-step-desc {
+  font-size: 14.5px;
+  color: var(--ink-dark-muted);
+  line-height: 1.4;
+}
+
+/* SVG layer transitions for Slide 2 */
+.evo-layer {
+  opacity: 0;
+  transform: scale(0.96);
+  transform-origin: center;
+  transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+}
+
+.ls-evo-canvas[data-step="1"] .evo-layer-1,
+.ls-evo-canvas[data-step="2"] .evo-layer-2,
+.ls-evo-canvas[data-step="3"] .evo-layer-3,
+.ls-evo-canvas[data-step="4"] .evo-layer-4 {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ===== SLIDE 4: INTERACTIVE HARMONICS STRING ===== */
+.harmonics-panel {
+  margin-top: 26px;
+  padding: 26px 32px 24px;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 245, 248, 0.045);
+  border: 1px solid rgba(248, 186, 197, 0.24);
+}
+
+.harmonics-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.harmonics-hint {
+  font-size: 14px;
+  color: var(--p5);
+  font-weight: 600;
+}
+
+.harmonics-status {
+  font-size: 14px;
+  color: var(--ink-light-muted);
+}
+
+.string-svg-wrap {
+  width: 100%;
+  position: relative;
+}
+
+.harmonic-node {
+  cursor: pointer;
+}
+
+.harmonic-node circle.node-dot {
+  transition: r 0.2s ease, fill 0.2s ease, filter 0.2s ease;
+}
+
+.harmonic-node:hover circle.node-dot,
+.harmonic-node:focus-visible circle.node-dot,
+.harmonic-node.is-ringing circle.node-dot {
+  fill: #FFFFFF;
+  filter: drop-shadow(0 0 12px rgba(248, 186, 197, 0.95));
+}
+
+.harmonic-btns {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.harmonic-btn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 186, 197, 0.34);
+  background: rgba(255, 245, 248, 0.06);
+  color: var(--ink-light);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.harmonic-btn:hover,
+.harmonic-btn.is-ringing {
+  background: var(--p1);
+  border-color: var(--p1);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* ===== SLIDE 7: LIVE SCHEME CTESIAS COLORING ===== */
+.ctesias-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 44px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.ctesias-stage {
+  position: relative;
+  background: #190811;
+  border: 1px solid rgba(248, 186, 197, 0.22);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ct-part {
+  transition: fill 0.65s var(--ease-out), stroke 0.65s var(--ease-out), opacity 0.55s ease;
+}
+
+.ct-callout {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+}
+
+/* Progressive coloring by data-step */
+.ctesias-stage[data-step="1"] .ct-body { fill: #FFF8FA; stroke: #FFFFFF; }
+.ctesias-stage[data-step="1"] .ct-callout-1 { opacity: 1; transform: translateY(0); }
+
+.ctesias-stage[data-step="2"] .ct-body { fill: #FFF8FA; stroke: #FFFFFF; }
+.ctesias-stage[data-step="2"] .ct-head { fill: #B5184B; stroke: #F198AA; }
+.ctesias-stage[data-step="2"] .ct-callout-1,
+.ctesias-stage[data-step="2"] .ct-callout-2 { opacity: 1; transform: translateY(0); }
+
+.ctesias-stage[data-step="3"] .ct-body { fill: #FFF8FA; stroke: #FFFFFF; }
+.ctesias-stage[data-step="3"] .ct-head { fill: #B5184B; stroke: #F198AA; }
+.ctesias-stage[data-step="3"] .ct-eye { fill: #5CC8FF; stroke: #FFFFFF; }
+.ctesias-stage[data-step="3"] .ct-callout-1,
+.ctesias-stage[data-step="3"] .ct-callout-2,
+.ctesias-stage[data-step="3"] .ct-callout-3 { opacity: 1; transform: translateY(0); }
+
+.ctesias-stage[data-step="4"] .ct-body { fill: #FFF8FA; stroke: #FFFFFF; }
+.ctesias-stage[data-step="4"] .ct-head { fill: #B5184B; stroke: #F198AA; }
+.ctesias-stage[data-step="4"] .ct-eye { fill: #5CC8FF; stroke: #FFFFFF; }
+.ctesias-stage[data-step="4"] .ct-horn-base { fill: #FFFFFF; }
+.ctesias-stage[data-step="4"] .ct-horn-mid { fill: #18131A; }
+.ctesias-stage[data-step="4"] .ct-horn-tip { fill: #D91E48; }
+.ctesias-stage[data-step="4"] .ct-callout-1,
+.ctesias-stage[data-step="4"] .ct-callout-2,
+.ctesias-stage[data-step="4"] .ct-callout-3,
+.ctesias-stage[data-step="4"] .ct-callout-4 { opacity: 1; transform: translateY(0); }
+
+.ctesias-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ct-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(248, 186, 197, 0.16);
+  background: rgba(255, 245, 248, 0.035);
+  transition: border-color 0.35s ease, background 0.35s ease, transform 0.35s var(--ease-out);
+}
+
+.ct-item.is-active {
+  border-color: var(--p4);
+  background: rgba(248, 186, 197, 0.12);
+  transform: translateX(6px);
+}
+
+.ct-swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.38);
+}
+
+/* ===== SLIDE 8: COLOR BRIDGE ===== */
+.bridge-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin: 34px 0 30px;
+}
+
+.bridge-orb {
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 700;
+  font-size: 16px;
+  box-shadow: 0 18px 40px rgba(130, 14, 66, 0.14);
+}
+
+.bridge-op {
+  font-family: var(--font-serif);
+  font-size: 46px;
+  color: var(--p1);
+  font-weight: 500;
+}
+
+.bridge-strip {
+  display: flex;
+  height: 120px;
+  flex: 1;
+  max-width: 560px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 20px 46px rgba(207, 0, 93, 0.18);
+  border: 1px solid rgba(207, 0, 93, 0.14);
+}
+
+.bridge-strip span { flex: 1; }
+
+/* ===== SLIDE 9: CHROMESTHESIA ===== */
+.stat-hero {
+  font-family: var(--font-serif);
+  font-size: 104px;
+  font-weight: 700;
+  line-height: 0.95;
+  color: var(--p5);
+}
+
+.pitch-scale {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pitch-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+/* ===== SLIDE 10: SYSTEM SWITCHER ===== */
+.sys-tabs {
+  display: inline-flex;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(207, 0, 93, 0.08);
+  border: 1px solid rgba(207, 0, 93, 0.16);
+  margin: 18px 0 20px;
+}
+
+.sys-tab {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--ink-dark);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sys-tab[aria-pressed="true"] {
+  background: var(--p1);
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(207, 0, 93, 0.28);
+}
+
+.sys-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.sys-card {
+  border-radius: var(--radius-md);
+  padding: 20px 20px 18px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 10px 28px rgba(130, 14, 66, 0.06);
+  transition: transform 0.3s var(--ease-out);
+}
+
+.sys-swatch {
+  height: 68px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(37, 11, 24, 0.12);
+  transition: background 0.45s var(--ease-out);
+}
+
+.sys-tonality {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink-dark);
+  margin-bottom: 4px;
+}
+
+.sys-color-name {
+  font-size: 14.5px;
+  color: var(--ink-dark-muted);
+  line-height: 1.38;
+  min-height: 40px;
+}
+
+/* ===== SLIDE 12: PINTEREST PALETTE ===== */
+.palette-wall {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 14px;
+  margin-top: 28px;
+  height: 360px;
+}
+
+.swatch-col {
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px 14px;
+  border: 1px solid rgba(37, 11, 24, 0.1);
+  box-shadow: 0 16px 34px rgba(130, 14, 66, 0.09);
+  transition: transform 0.3s var(--ease-out);
+}
+
+.swatch-col:hover { transform: translateY(-6px); }
+
+.swatch-hex {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.swatch-num {
+  font-size: 12px;
+  opacity: 0.72;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+/* ===== SLIDE 13: CHORD MAPPING ===== */
+.chord-map-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.chord-map-card {
+  border-radius: var(--radius-md);
+  padding: 18px 14px 20px;
+  background: rgba(255, 245, 248, 0.05);
+  border: 1px solid rgba(248, 186, 197, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.chord-map-chip {
+  width: 100%;
+  height: 76px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.chord-map-name {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1;
+}
+
+.chord-map-hex {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--p5);
+}
+
+.chord-map-mood {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink-light-muted);
+}
+
+/* ===== SLIDE 14: 7 PINK STRINGS (MAIN INTERACTIVE) ===== */
+.strings-stage {
+  position: relative;
+  margin-top: 20px;
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  background: rgba(255, 245, 248, 0.035);
+  border: 1px solid rgba(248, 186, 197, 0.22);
+  overflow: hidden;
+}
+
+.strings-wave-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.strings-list {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.pink-string-btn {
+  display: grid;
+  grid-template-columns: 40px 84px 110px 1fr 140px;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 245, 248, 0.14);
+  background: rgba(25, 8, 17, 0.62);
+  color: #FFFFFF;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.18s var(--ease-out), border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.pink-string-btn:hover {
+  transform: translateX(4px);
+  border-color: var(--str-color);
+  background: rgba(45, 16, 31, 0.82);
+}
+
+.pink-string-btn.is-plucked {
+  border-color: var(--str-color);
+  box-shadow: 0 0 28px var(--str-glow);
+  background: rgba(58, 18, 38, 0.92);
+}
+
+.str-key {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--ink-light);
+}
+
+.str-swatch {
+  height: 24px;
+  border-radius: 999px;
+  background: var(--str-color);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.str-chord {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.str-wire {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--str-color), rgba(255, 255, 255, 0.85), var(--str-color));
+  box-shadow: 0 0 12px var(--str-glow);
+  transform-origin: center;
+}
+
+.pink-string-btn.is-plucked .str-wire {
+  animation: stringVibrate 0.55s ease-out;
+}
+
+.str-label {
+  font-size: 13.5px;
+  color: var(--ink-light-muted);
+  text-align: right;
+}
+
+@keyframes stringVibrate {
+  0% { transform: scaleY(1); }
+  15% { transform: scaleY(3.4); }
+  35% { transform: scaleY(0.7); }
+  55% { transform: scaleY(2.2); }
+  75% { transform: scaleY(0.9); }
+  100% { transform: scaleY(1); }
+}
+
+/* ===== SLIDE 15: LIVE SCORE ===== */
+.score-box {
+  margin-top: 24px;
+  padding: 28px 30px;
+  border-radius: var(--radius-lg);
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 20px 50px rgba(130, 14, 66, 0.08);
+}
+
+.score-bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.score-bar {
+  border-radius: 16px;
+  padding: 18px 14px;
+  border: 2px solid transparent;
+  background: #FFF7F9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.28s var(--ease-out), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.score-bar.is-active {
+  transform: translateY(-8px) scale(1.03);
+  border-color: var(--p1);
+  box-shadow: 0 18px 36px rgba(207, 0, 93, 0.22);
+  background: #FFFFFF;
+}
+
+.score-note-height {
+  width: 100%;
+  height: 110px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+}
+
+.score-pillar {
+  width: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(37, 11, 24, 0.14);
+  transition: transform 0.28s var(--ease-out), box-shadow 0.28s ease;
+}
+
+.score-bar.is-active .score-pillar {
+  box-shadow: 0 0 24px rgba(207, 0, 93, 0.35);
+}
+
+.score-chord {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink-dark);
+}
+
+.score-hex {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-dark-muted);
+}
+
+/* ===== SLIDE 19: SYNTHESIS LIVE SCHEME ===== */
+.synth-wrap {
+  margin-top: 18px;
+  background: rgba(255, 245, 248, 0.04);
+  border: 1px solid rgba(248, 186, 197, 0.22);
+  border-radius: var(--radius-lg);
+  padding: 20px 26px;
+}
+
+.synth-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.synth-pulse {
+  animation: softPulse 3.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes softPulse {
+  0%, 100% { opacity: 0.72; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+
+/* ===== PRESENTER NOTES DRAWER (N) ===== */
+.notes-drawer {
+  position: absolute;
+  right: 24px;
+  bottom: 68px;
+  width: 430px;
+  max-width: calc(100vw - 48px);
+  max-height: 52vh;
+  overflow-y: auto;
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  background: rgba(22, 8, 15, 0.94);
+  color: #FFF5F8;
+  border: 1px solid rgba(248, 186, 197, 0.35);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(14px);
+  z-index: 80;
+  transform: translateY(18px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-out), visibility 0s linear 0.25s;
+}
+
+.notes-drawer.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-out), visibility 0s linear 0s;
+}
+
+.notes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--p5);
+}
+
+.notes-body {
+  font-size: 14.5px;
+  line-height: 1.56;
+  color: rgba(255, 240, 245, 0.9);
+}
+
+/* ===== SOURCES MODAL ===== */
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 5, 12, 0.78);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.25s ease, visibility 0s linear 0s;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 820px;
+  max-height: 82vh;
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+  background: #FFF9FB;
+  color: var(--ink-dark);
+  padding: 32px 36px;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-light);
+  background: #FFFFFF;
+  color: var(--ink-dark);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.sources-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sources-list li {
+  font-size: 14px;
+  line-height: 1.48;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid rgba(207, 0, 93, 0.1);
+}
+
+.sources-list a {
+  color: var(--p1);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.sources-list a:hover { text-decoration: underline; }
+
+/* ===== PREFERS REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .ls-step-item,
+  .evo-layer,
+  .ct-part,
+  .ct-callout,
+  .ct-item,
+  .score-bar,
+  .pink-string-btn,
+  .progress-fill {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .synth-pulse {
+    animation: none !important;
+  }
+
+  /* Static complete frame for live schemes under reduced motion */
+  .ctesias-stage .ct-body { fill: #FFF8FA; stroke: #FFFFFF; }
+  .ctesias-stage .ct-head { fill: #B5184B; stroke: #F198AA; }
+  .ctesias-stage .ct-eye { fill: #5CC8FF; stroke: #FFFFFF; }
+  .ctesias-stage .ct-horn-base { fill: #FFFFFF; }
+  .ctesias-stage .ct-horn-mid { fill: #18131A; }
+  .ctesias-stage .ct-horn-tip { fill: #D91E48; }
+  .ctesias-stage .ct-callout { opacity: 1 !important; transform: none !important; }
+}
+
+
+/* ===== 16:9 STAGE + ENGRAVINGS ===== */
+.engraving-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.engraving-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(ellipse 78% 80% at 50% 48%, #000 56%, rgba(0,0,0,0.72) 74%, transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 80% at 50% 48%, #000 56%, rgba(0,0,0,0.72) 74%, transparent 100%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.engraving-frame--cover {
+  width: 520px;
+  height: 560px;
+}
+
+.engraving-frame--finale {
+  width: 320px;
+  height: 320px;
+  margin: 0 auto 4px;
+}
+
+.myth-plate {
+  width: 420px;
+  height: 460px;
+  border-radius: 28px;
+  background: #190811;
+  box-shadow: 0 24px 50px rgba(25, 8, 17, 0.18);
+  overflow: hidden;
+}
+
+.myth-plate .engraving-img {
+  -webkit-mask-image: radial-gradient(ellipse 82% 84% at 50% 48%, #000 60%, transparent 100%);
+  mask-image: radial-gradient(ellipse 82% 84% at 50% 48%, #000 60%, transparent 100%);
+}
+
+.evo-figure,
+.ctesias-figure {
+  position: relative;
+  width: min(100%, 468px);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.evo-figure img,
+.ctesias-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.evo-overlay,
+.ctesias-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.evo-layer text,
+.ct-callout text {
+  paint-order: stroke;
+  stroke: rgba(25, 8, 17, 0.72);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+
+.ct-pin {
+  filter: drop-shadow(0 0 8px rgba(255, 245, 248, 0.85));
+}
+
+.ctesias-stage[data-step="1"] .ct-ring-1,
+.ctesias-stage[data-step="2"] .ct-ring-1,
+.ctesias-stage[data-step="2"] .ct-ring-2,
+.ctesias-stage[data-step="3"] .ct-ring-1,
+.ctesias-stage[data-step="3"] .ct-ring-2,
+.ctesias-stage[data-step="3"] .ct-ring-3,
+.ctesias-stage[data-step="4"] .ct-ring-1,
+.ctesias-stage[data-step="4"] .ct-ring-2,
+.ctesias-stage[data-step="4"] .ct-ring-3,
+.ctesias-stage[data-step="4"] .ct-ring-4 {
+  opacity: 1;
+}
+
+.ct-ring {
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-out);
+}
+
+.synth-crest {
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 100%);
+  mask-image: radial-gradient(circle, #000 58%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctesias-stage .ct-ring,
+  .ctesias-stage .ct-callout { opacity: 1 !important; transform: none !important; }
+}
+
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="viewport">
+  <div class="stage" id="stage">
+  <!-- Persistent HUD -->
+  <header class="hud-top">
+    <div class="hud-brand">
+      <span id="hudCounter">01 / 20</span>
+      <span style="opacity:0.45;">·</span>
+      <span id="hudTopic">Обложка</span>
+    </div>
+    <div class="hud-controls">
+      <button type="button" class="hud-pill" id="hudMelodyBtn" data-action="toggle-bg-melody" aria-pressed="false" title="Включить или выключить фоновую мелодию">
+        <span aria-hidden="true">♪</span> <span data-hud-melody-text>Мелодия</span>
+      </button>
+      <button type="button" class="hud-pill hud-icon-btn" id="hudNotesBtn" title="Шпаргалка ведущего (N)" aria-label="Шпаргалка ведущего">N</button>
+      <button type="button" class="hud-pill hud-icon-btn" id="hudFsBtn" title="Полный экран (F)" aria-label="Полный экран">⛶</button>
+    </div>
+  </header>
+
+  <main class="deck" aria-live="polite">
+<!-- ==================== SLIDE 1: COVER ==================== -->
+<section class="slide slide--dark is-active" data-slide="1" data-theme="dark" data-topic="Обложка">
+  <div class="slide-inner">
+    <div class="cover-grid">
+      <div>
+        <div class="eyebrow">Научный проект по музыке · 8 класс</div>
+        <h1 class="title-xl">Единороги <span class="italic-accent">и оттенки</span> розового в музыке</h1>
+        <p class="lead" style="margin-top:20px;">
+          Как мифический образ чистоты и&nbsp;шкала из&nbsp;семи оттенков розового неожиданно сходятся в&nbsp;одном звучании.
+        </p>
+
+        <div class="cover-ribbon" aria-label="Палитра из семи оттенков розового">
+          <span style="background:#CF005D"></span>
+          <span style="background:#DD4B75"></span>
+          <span style="background:#E8738F"></span>
+          <span style="background:#F198AA"></span>
+          <span style="background:#F8BAC5"></span>
+          <span style="background:#FDDDE2"></span>
+          <span style="background:#FFFFFF"></span>
+        </div>
+
+        <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" data-action="toggle-bg-melody">
+            <span aria-hidden="true">♪</span> <span data-melody-label>Включить розовую мелодию</span>
+          </button>
+          <button type="button" class="btn btn-ghost-dark" data-action="next-slide">
+            Начать показ →
+          </button>
+        </div>
+
+        <div class="cover-meta">Навигация: клавиши ← / → или пробел · Заметки ведущего: N · Полный экран: F</div>
+      </div>
+
+      <div class="cover-art-wrap">
+        <div class="cover-halo"></div>
+        <figure class="engraving-frame engraving-frame--cover">
+          <img class="engraving-img" src="assets/unicorn-cover.jpg" alt="Музейная гравюра: голова и шея благородного единорога" />
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 2: LIVE-SCHEME EVOLUTION ==================== -->
+<section class="slide slide--light" data-slide="2" data-theme="light" data-topic="Единорог в музыке">
+  <div class="slide-inner">
+    <div class="eyebrow">Тема 2 · Живая схема</div>
+    <h2 class="title-lg">Восемь столетий одного образа</h2>
+
+    <div class="ls-evo-stage">
+      <div class="ls-evo-canvas" id="evoCanvas" data-step="1">
+        <div class="ls-evo-badge" id="evoBadge">XIII век · Рыцарская песня</div>
+
+        <div class="evo-figure">
+          <img class="engraving-img" src="assets/unicorn-cover.jpg" alt="Гравюра единорога — постоянный образ сквозь восемь столетий музыки" />
+          <svg class="evo-overlay" viewBox="0 0 1024 1024" aria-label="Схема изменения образа единорога в музыке от XIII века к 1982 году">
+            <g class="evo-layer evo-layer-1">
+              <circle cx="318" cy="292" r="34" fill="none" stroke="#F8BAC5" stroke-width="3" stroke-dasharray="7 6"/>
+              <polyline points="318,292 520,160 700,88" fill="none" stroke="#F8BAC5" stroke-width="2.4"/>
+              <circle class="ct-pin" cx="318" cy="292" r="7" fill="#FFFFFF"/>
+              <text x="640" y="80" fill="#FFFFFF" font-size="28" font-weight="700" font-family="Manrope, sans-serif">Восторг и любовь</text>
+            </g>
+            <g class="evo-layer evo-layer-2">
+              <path d="M690 250 C760 310, 820 390, 860 500" fill="none" stroke="#F198AA" stroke-width="5" stroke-linecap="round"/>
+              <polyline points="760,340 860,220 900,120" fill="none" stroke="#F198AA" stroke-width="2.4"/>
+              <circle class="ct-pin" cx="760" cy="340" r="7" fill="#F198AA"/>
+              <text x="700" y="108" fill="#FFFFFF" font-size="28" font-weight="700" font-family="Manrope, sans-serif">Юность поэта</text>
+            </g>
+            <g class="evo-layer evo-layer-3">
+              <path d="M250 860 Q512 820 780 860" fill="none" stroke="#F8BAC5" stroke-width="4" stroke-linecap="round"/>
+              <path d="M280 900 Q512 868 760 900" fill="none" stroke="#E8738F" stroke-width="3" stroke-linecap="round"/>
+              <polyline points="300,860 180,780 90,700" fill="none" stroke="#F8BAC5" stroke-width="2.4"/>
+              <circle class="ct-pin" cx="300" cy="860" r="7" fill="#FFFFFF"/>
+              <text x="48" y="680" fill="#FFFFFF" font-size="28" font-weight="700" font-family="Manrope, sans-serif">8 млн копий</text>
+            </g>
+            <g class="evo-layer evo-layer-4">
+              <rect x="78" y="70" width="868" height="884" rx="36" fill="none" stroke="#E8738F" stroke-width="3" stroke-dasharray="12 10"/>
+              <polyline points="120,900 120,948" fill="none" stroke="#F8BAC5" stroke-width="2.4"/>
+              <circle class="ct-pin" cx="120" cy="900" r="7" fill="#F8BAC5"/>
+              <text x="140" y="962" fill="#FFFFFF" font-size="26" font-weight="700" font-family="Manrope, sans-serif">Шпалеры и оркестр</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="ls-evo-steps" id="evoSteps">
+        <div class="ls-step-item is-active" data-evo-step="1">
+          <div class="ls-step-year">XIII в.</div>
+          <div>
+            <div class="ls-step-title">Тибо Шампанский</div>
+            <div class="ls-step-desc">Песня трувера о&nbsp;безответной любви: «Я&nbsp;как единорог…»</div>
+          </div>
+        </div>
+        <div class="ls-step-item" data-evo-step="2">
+          <div class="ls-step-year">1956</div>
+          <div>
+            <div class="ls-step-title">Джан Карло Менотти</div>
+            <div class="ls-step-desc">Мадригальная басня — единорог как символ юности поэта</div>
+          </div>
+        </div>
+        <div class="ls-step-item" data-evo-step="3">
+          <div class="ls-step-year">1968</div>
+          <div>
+            <div class="ls-step-title">The Irish Rovers · «The Unicorn»</div>
+            <div class="ls-step-desc">Песня Шела Сильверстайна: 8&nbsp;млн копий и&nbsp;номинация на&nbsp;«Грэмми»</div>
+          </div>
+        </div>
+        <div class="ls-step-item" data-evo-step="4">
+          <div class="ls-step-year">1982</div>
+          <div>
+            <div class="ls-step-title">«Последний единорог»</div>
+            <div class="ls-step-desc">Джимми Уэбб, группа America и&nbsp;Лондонский симфонический оркестр</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 3: THIBAUT & MENOTTI ==================== -->
+<section class="slide slide--dark" data-slide="3" data-theme="dark" data-topic="Единорог в музыке">
+  <div class="slide-inner">
+    <div class="eyebrow">Тема 2 · Классика и Средневековье</div>
+    <h2 class="title-lg" style="margin-bottom:32px;">Любовь и&nbsp;юность поэта</h2>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="card-tag">XIII век · Франция</span>
+        <h3>Тибо Шампанский</h3>
+        <p class="italic-accent" style="font-family:var(--font-serif); font-size:26px; margin-bottom:14px; color:var(--p5);">
+          «Ausi com l’unicorne sui»
+        </p>
+        <p>
+          «Я&nbsp;как единорог, в&nbsp;восторге перед тобой» — средневековая песня трувера о&nbsp;чистой, безответной любви.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">1956 · Вашингтон</span>
+        <h3>Джан Карло Менотти</h3>
+        <p class="italic-accent" style="font-family:var(--font-serif); font-size:26px; margin-bottom:14px; color:var(--p5);">
+          «Единорог, Горгона и&nbsp;Мантикора»
+        </p>
+        <p>
+          Мадригальная басня для хора, танцоров и&nbsp;9&nbsp;инструментов. Три существа — три возраста поэта; единорог — его&nbsp;юность.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 4: INTERACTIVE HARMONICS ==================== -->
+<section class="slide slide--dark" data-slide="4" data-theme="dark" data-topic="Единорог в музыке">
+  <div class="slide-inner">
+    <div class="eyebrow">Тема 2 · Особый тембр (интерактив)</div>
+    <h2 class="title-lg">Гитара и&nbsp;хрустальные флажолеты</h2>
+
+    <div class="grid-2" style="margin-top:22px; gap:24px;">
+      <div class="card" style="padding:22px 26px;">
+        <span class="card-tag">Соло для гитары</span>
+        <h3 style="font-size:26px;">Алек Рот · «The Unicorn in the Garden»</h3>
+        <p style="font-size:16px;">Передаёт таинственный мир единорога с&nbsp;помощью воздушных гитарных флажолетов.</p>
+      </div>
+      <div class="card" style="padding:22px 26px;">
+        <span class="card-tag">Дуэт гитар · по Борхесу</span>
+        <h3 style="font-size:26px;">Лео Брауэр · «El unicornio»</h3>
+        <p style="font-size:16px;">Первая часть цикла «Книга вымышленных существ» — тонкий диалог двух гитар.</p>
+      </div>
+    </div>
+
+    <div class="harmonics-panel">
+      <div class="harmonics-head">
+        <div class="harmonics-hint">♪ Нажми на узел струны или кнопку, чтобы услышать флажолет</div>
+        <div class="harmonics-status" id="harmonicStatus">Выбери лад: 12-й, 7-й или 5-й</div>
+      </div>
+
+      <div class="string-svg-wrap">
+        <svg viewBox="0 0 1120 116" width="100%" height="116" aria-label="Интерактивная гитарная струна с узлами флажолетов на 12-м, 7-м и 5-м ладах">
+          <!-- Nut & Bridge -->
+          <rect x="40" y="24" width="8" height="68" rx="4" fill="#F8BAC5"/>
+          <rect x="1072" y="24" width="8" height="68" rx="4" fill="#F8BAC5"/>
+          <!-- Fret lines -->
+          <line x1="298" y1="30" x2="298" y2="86" stroke="rgba(255,245,248,0.22)" stroke-width="2"/>
+          <line x1="384" y1="30" x2="384" y2="86" stroke="rgba(255,245,248,0.22)" stroke-width="2"/>
+          <line x1="560" y1="30" x2="560" y2="86" stroke="rgba(255,245,248,0.35)" stroke-width="2.5"/>
+          <!-- Vibrating wave preview path -->
+          <path id="harmonicWavePath" d="M48 58 L1072 58" fill="none" stroke="#F8BAC5" stroke-width="2.5" opacity="0.45"/>
+          <!-- Main string -->
+          <line x1="48" y1="58" x2="1072" y2="58" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- 5th fret node (1/4 string) -->
+          <g class="harmonic-node" tabindex="0" role="button" aria-label="Флажолет на 5-м ладу" data-fret="5">
+            <circle cx="298" cy="58" r="24" fill="transparent"/>
+            <circle class="node-dot" cx="298" cy="58" r="10" fill="#FDDDE2" stroke="#190811" stroke-width="2"/>
+            <text x="298" y="106" text-anchor="middle" fill="#FFF5F8" font-size="13" font-weight="600" font-family="Manrope, sans-serif">5-й лад · 1/4</text>
+          </g>
+
+          <!-- 7th fret node (1/3 string) -->
+          <g class="harmonic-node" tabindex="0" role="button" aria-label="Флажолет на 7-м ладу" data-fret="7">
+            <circle cx="384" cy="58" r="24" fill="transparent"/>
+            <circle class="node-dot" cx="384" cy="58" r="10" fill="#F198AA" stroke="#190811" stroke-width="2"/>
+            <text x="384" y="106" text-anchor="middle" fill="#FFF5F8" font-size="13" font-weight="600" font-family="Manrope, sans-serif">7-й лад · 1/3</text>
+          </g>
+
+          <!-- 12th fret node (1/2 string) -->
+          <g class="harmonic-node" tabindex="0" role="button" aria-label="Флажолет на 12-м ладу" data-fret="12">
+            <circle cx="560" cy="58" r="26" fill="transparent"/>
+            <circle class="node-dot" cx="560" cy="58" r="11" fill="#CF005D" stroke="#FFFFFF" stroke-width="2"/>
+            <text x="560" y="106" text-anchor="middle" fill="#FFF5F8" font-size="13" font-weight="700" font-family="Manrope, sans-serif">12-й лад · 1/2 (октава)</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="harmonic-btns">
+        <button type="button" class="harmonic-btn" data-fret="12">♪ 12-й лад — октава (E5)</button>
+        <button type="button" class="harmonic-btn" data-fret="7">♪ 7-й лад — квинта выше (B5)</button>
+        <button type="button" class="harmonic-btn" data-fret="5">♪ 5-й лад — две октавы (E6)</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 5: POP CULTURE ==================== -->
+<section class="slide slide--light" data-slide="5" data-theme="light" data-topic="Единорог в музыке">
+  <div class="slide-inner">
+    <div class="eyebrow">Тема 2 · Песни и кино</div>
+    <h2 class="title-lg" style="margin-bottom:32px;">От хита 1968 года — к&nbsp;ожившим шпалерам</h2>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="card-tag">1968 · Шел Сильверстайн</span>
+        <h3>«The Unicorn» · The Irish Rovers</h3>
+        <div style="font-family:var(--font-serif); font-size:52px; font-weight:700; color:var(--p1); line-height:1.05; margin:10px 0 12px;">
+          8 млн копий
+        </div>
+        <p>
+          Баллада по сюжету Ноева ковчега дошла до&nbsp;7-го места в&nbsp;Billboard Hot&nbsp;100 и&nbsp;получила номинацию на&nbsp;«Грэмми»&nbsp;1969.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">1982 · По Питеру Биглю</span>
+        <h3>«Последний единорог»</h3>
+        <div style="font-family:var(--font-serif); font-size:32px; font-weight:600; color:var(--p1); line-height:1.2; margin:14px 0 14px;">
+          Джимми Уэбб · America · Лондонский симфонический оркестр
+        </div>
+        <p>
+          Заглавная песня звучит в&nbsp;титрах на&nbsp;фоне сцен по&nbsp;мотивам средневековых шпалер с&nbsp;единорогом.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 6: WHITE MYTH ==================== -->
+<section class="slide slide--light" data-slide="6" data-theme="light" data-topic="Мостик к цвету">
+  <div class="slide-inner">
+    <div class="grid-2-wide">
+      <div>
+        <div class="eyebrow">Тема 3 · Мостик к цвету</div>
+        <h2 class="title-lg">Миф о&nbsp;белом единороге</h2>
+        <p class="lead" style="margin-top:20px;">
+          В европейском искусстве последнего тысячелетия единорог — почти всегда белый символ <strong style="color:var(--p1);">чистоты и&nbsp;изящества</strong>.
+        </p>
+        <div class="card" style="margin-top:26px;">
+          <span class="card-tag">Исторический факт</span>
+          <p>
+            Его длинному спиральному рогу приписывали силу очищать отравленную воду — поэтому <strong style="color:var(--ink-dark);">бивни нарвала</strong> нередко продавали как рог единорога.
+          </p>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:center;">
+        <figure class="myth-plate" aria-label="Музейная гравюра белого единорога со спиральным рогом">
+          <img class="engraving-img" src="assets/unicorn-cover.jpg" alt="Гравюра белого единорога — европейский миф о чистоте и спиральном роге" />
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 7: LIVE-SCHEME CTESIAS ==================== -->
+<section class="slide slide--dark" data-slide="7" data-theme="dark" data-topic="Мостик к цвету">
+  <div class="slide-inner">
+    <div class="eyebrow">Тема 3 · Живая схема · Ктесий (V в. до н. э.) и Борхес</div>
+    <h2 class="title-lg">Первый единорог не&nbsp;был однотонным</h2>
+
+    <div class="ctesias-grid">
+      <div class="ctesias-stage" id="ctesiasStage" data-step="1">
+        <div class="ctesias-figure">
+          <img class="engraving-img" src="assets/unicorn-ctesias.jpg" alt="Старинная зоологическая гравюра единорога Ктесия: белое тело, пурпурно-красная голова, голубой глаз, трёхцветный рог" />
+          <svg class="ctesias-overlay" viewBox="0 0 1024 1024" aria-label="Схема окраски единорога Ктесия и Борхеса: белое тело, пурпурно-красная голова, голубые глаза, трёхцветный рог">
+            <circle class="ct-ring ct-ring-1" cx="400" cy="420" r="78" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="8 7"/>
+            <circle class="ct-ring ct-ring-2" cx="812" cy="292" r="70" fill="none" stroke="#F198AA" stroke-width="3" stroke-dasharray="8 7"/>
+            <circle class="ct-ring ct-ring-3" cx="810" cy="255" r="22" fill="none" stroke="#5CC8FF" stroke-width="3"/>
+            <circle class="ct-ring ct-ring-4" cx="900" cy="150" r="46" fill="none" stroke="#D91E48" stroke-width="3" stroke-dasharray="7 6"/>
+
+            <g class="ct-callout ct-callout-1">
+              <polyline points="400,420 230,250 90,120" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>
+              <circle class="ct-pin" cx="400" cy="420" r="8" fill="#FFFFFF"/>
+              <text x="28" y="92" fill="#FFFFFF" font-size="26" font-weight="700" font-family="Manrope, sans-serif">1. Белое тело</text>
+            </g>
+
+            <g class="ct-callout ct-callout-2">
+              <polyline points="868,348 930,520 930,900" fill="none" stroke="#F198AA" stroke-width="2.4"/>
+              <circle class="ct-pin" cx="868" cy="348" r="8" fill="#F198AA"/>
+              <text x="620" y="948" fill="#FFFFFF" font-size="24" font-weight="700" font-family="Manrope, sans-serif">2. Пурпурно-красная голова</text>
+            </g>
+
+            <g class="ct-callout ct-callout-3">
+              <polyline points="810,255 700,150 470,78" fill="none" stroke="#5CC8FF" stroke-width="2.4"/>
+              <circle class="ct-pin" cx="810" cy="255" r="8" fill="#5CC8FF"/>
+              <text x="300" y="72" fill="#FFFFFF" font-size="26" font-weight="700" font-family="Manrope, sans-serif">3. Голубые глаза</text>
+            </g>
+
+            <g class="ct-callout ct-callout-4">
+              <polyline points="905,158 860,70 700,48" fill="none" stroke="#F8BAC5" stroke-width="2.4"/>
+              <circle class="ct-pin" cx="905" cy="158" r="8" fill="#FFFFFF"/>
+              <circle cx="905" cy="158" r="15" fill="none" stroke="#D91E48" stroke-width="2"/>
+              <text x="500" y="42" fill="#FFFFFF" font-size="24" font-weight="700" font-family="Manrope, sans-serif">4. Трёхцветный рог</text>
+              <text x="500" y="68" fill="#F8BAC5" font-size="20" font-family="Manrope, sans-serif">белый · чёрный · красный</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="ctesias-legend" id="ctesiasLegend">
+        <div class="ct-item is-active" data-ct-step="1">
+          <span class="ct-swatch" style="background:#FFF8FA"></span>
+          <div>
+            <div style="font-weight:700; font-size:17px;">1. Белое тело</div>
+            <div style="font-size:14.5px; color:var(--ink-light-muted);">Похож на&nbsp;индийского дикого осла</div>
+          </div>
+        </div>
+        <div class="ct-item" data-ct-step="2">
+          <span class="ct-swatch" style="background:#B5184B"></span>
+          <div>
+            <div style="font-weight:700; font-size:17px;">2. Пурпурно-красная голова</div>
+            <div style="font-size:14.5px; color:var(--ink-light-muted);">Яркий контраст с&nbsp;белым силуэтом</div>
+          </div>
+        </div>
+        <div class="ct-item" data-ct-step="3">
+          <span class="ct-swatch" style="background:#5CC8FF"></span>
+          <div>
+            <div style="font-weight:700; font-size:17px;">3. Голубые глаза</div>
+            <div style="font-size:14.5px; color:var(--ink-light-muted);">Деталь, описанная ещё в&nbsp;V&nbsp;веке до&nbsp;н.&nbsp;э.</div>
+          </div>
+        </div>
+        <div class="ct-item" data-ct-step="4">
+          <span class="ct-swatch" style="background:linear-gradient(135deg,#FFFFFF 33%,#18131A 33% 66%,#D91E48 66%)"></span>
+          <div>
+            <div style="font-weight:700; font-size:17px;">4. Трёхцветный рог</div>
+            <div style="font-size:14.5px; color:var(--ink-light-muted);">Белое основание, чёрная середина, красный кончик</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 8: BRIDGE TO PINK ==================== -->
+<section class="slide slide--light" data-slide="8" data-theme="light" data-topic="Мостик к цвету">
+  <div class="slide-inner">
+    <div class="eyebrow">Тема 3 · Рождение оттенков</div>
+    <h2 class="title-lg">От белого и&nbsp;красного — к&nbsp;розовому</h2>
+    <p class="lead" style="margin-top:16px;">
+      В радуге Ньютона розового нет — он возникает только смешением. Чистота белого и&nbsp;энергия красного рождают всю шкалу оттенков.
+    </p>
+
+    <div class="bridge-visual">
+      <div class="bridge-orb" style="background:#FFFFFF; color:#250B18; border:1px solid rgba(207,0,93,0.2);">
+        <span>Белый</span>
+        <span style="font-size:12.5px; font-weight:500; opacity:0.68; margin-top:4px;">чистота</span>
+      </div>
+      <div class="bridge-op">+</div>
+      <div class="bridge-orb" style="background:#CF005D; color:#FFFFFF;">
+        <span>Красный</span>
+        <span style="font-size:12.5px; font-weight:500; opacity:0.86; margin-top:4px;">энергия</span>
+      </div>
+      <div class="bridge-op">=</div>
+      <div class="bridge-strip" aria-label="Шкала оттенков от малинового до белого">
+        <span style="background:#CF005D"></span>
+        <span style="background:#DD4B75"></span>
+        <span style="background:#E8738F"></span>
+        <span style="background:#F198AA"></span>
+        <span style="background:#F8BAC5"></span>
+        <span style="background:#FDDDE2"></span>
+        <span style="background:#FFFFFF"></span>
+      </div>
+    </div>
+
+    <div style="text-align:center; font-size:15.5px; color:var(--ink-dark-muted);">
+      Пастель — нежность и&nbsp;спокойствие · Яркий малиновый — уверенность и&nbsp;драйв
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 9: CHROMESTHESIA ==================== -->
+<section class="slide slide--dark" data-slide="9" data-theme="dark" data-topic="Музыка как цвет">
+  <div class="slide-inner">
+    <div class="eyebrow">Тема 4 · Наука о звуке и цвете</div>
+    <h2 class="title-lg" style="margin-bottom:28px;">Цветной слух и&nbsp;общий закон для всех</h2>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="card-tag">Хроместезия · Simner, 2006</span>
+        <div class="stat-hero">~4,4%</div>
+        <p style="margin-top:16px;">
+          людей — синестеты: звук непроизвольно вызывает у&nbsp;них цвет. Но&nbsp;пары «звук–цвет» у&nbsp;каждого человека <strong style="color:#FFFFFF;">свои</strong>.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">Работает у всех слушателей</span>
+        <h3 style="margin-bottom:18px;">Высота звука = светлота цвета</h3>
+        <div class="pitch-scale">
+          <div class="pitch-bar" style="background:#FFFFFF; color:#250B18;">
+            <span>Высокие звуки</span>
+            <span>светлее и&nbsp;воздушнее ↑</span>
+          </div>
+          <div class="pitch-bar" style="background:#F198AA; color:#250B18;">
+            <span>Средний регистр</span>
+            <span>тёплые полутона</span>
+          </div>
+          <div class="pitch-bar" style="background:#CF005D; color:#FFFFFF;">
+            <span>Низкие звуки</span>
+            <span>темнее и&nbsp;глубже ↓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 10: INTERACTIVE SYSTEMS ==================== -->
+<section class="slide slide--light" data-slide="10" data-theme="light" data-topic="Музыка как цвет">
+  <div class="slide-inner">
+    <div class="eyebrow">Тема 4 · История систем (интерактив)</div>
+    <h2 class="title-lg">Одна тональность — разные цвета</h2>
+
+    <div class="grid-2" style="margin-top:14px; gap:20px;">
+      <div class="card" style="padding:16px 22px;">
+        <p style="font-size:15px;"><strong style="color:var(--p1);">Луи-Бертран Кастель (1725)</strong> — «Клавесин для глаз» из&nbsp;60&nbsp;цветных стёкол: шторка открывалась при нажатии клавиши.</p>
+      </div>
+      <div class="card" style="padding:16px 22px;">
+        <p style="font-size:15px;"><strong style="color:var(--p1);">Александр Скрябин (1910)</strong> — «Прометей. Поэма огня» с&nbsp;отдельной строкой света <em>Luce</em> в&nbsp;партитуре.</p>
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div class="sys-tabs" role="group" aria-label="Выбор звукоцветовой системы">
+        <button type="button" class="sys-tab" data-sys="scriabin" aria-pressed="true">Скрябин</button>
+        <button type="button" class="sys-tab" data-sys="rimsky" aria-pressed="false">Римский-Корсаков</button>
+        <button type="button" class="sys-tab" data-sys="saradzhev" aria-pressed="false">Сараджев</button>
+      </div>
+      <div id="sysSummary" style="font-size:14.5px; color:var(--p1); font-weight:600;">
+        По квинтовому кругу: До — красный, Ля — зелёный
+      </div>
+    </div>
+
+    <div class="sys-grid" id="sysGrid">
+      <div class="sys-card" data-key="C">
+        <div class="sys-swatch" style="background:#D92626"></div>
+        <div class="sys-tonality">До мажор (C)</div>
+        <div class="sys-color-name">Красный (интенсивный)</div>
+      </div>
+      <div class="sys-card" data-key="D">
+        <div class="sys-swatch" style="background:#F2D03B"></div>
+        <div class="sys-tonality">Ре мажор (D)</div>
+        <div class="sys-color-name">Жёлтый</div>
+      </div>
+      <div class="sys-card" data-key="A">
+        <div class="sys-swatch" style="background:#3AA357"></div>
+        <div class="sys-tonality">Ля мажор (A)</div>
+        <div class="sys-color-name">Зелёный</div>
+      </div>
+      <div class="sys-card" data-key="E">
+        <div class="sys-swatch" style="background:#90C8E8"></div>
+        <div class="sys-tonality">Ми мажор (E)</div>
+        <div class="sys-color-name">Небесно-голубой</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 11: PINK A MAJOR ==================== -->
+<section class="slide slide--dark" data-slide="11" data-theme="dark" data-topic="Музыка как цвет">
+  <div class="slide-inner">
+    <div class="eyebrow">Тема 4 · Главная находка исследования</div>
+    <h2 class="title-xl">Розовый <span class="italic-accent">ля мажор</span> Римского-Корсакова</h2>
+
+    <div class="card" style="margin-top:26px; padding:32px 36px; border-color:rgba(248,186,197,0.36);">
+      <div class="quote-big" style="color:#FFFFFF;">
+        «Ясный, весенний, розовый; цвет вечной юности, вечной молодости»
+      </div>
+      <div style="margin-top:14px; font-size:15px; color:var(--p5); font-weight:600;">
+        — Н. А. Римский-Корсаков о тональности A-dur (по В. Ястребцеву, 1908)
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:22px; gap:24px;">
+      <div class="card" style="padding:20px 26px;">
+        <span class="card-tag">Опера «Снегурочка»</span>
+        <p>Весна-красна впервые появляется в&nbsp;<strong style="color:var(--p5);">розовом ля мажоре</strong> — в&nbsp;контрасте с&nbsp;«синим» ми мажором Снегурочки.</p>
+      </div>
+      <div class="card" style="padding:20px 26px;">
+        <span class="card-tag">Рифма с единорогом</span>
+        <p>«Цвет вечной юности» у&nbsp;Римского-Корсакова прямо рифмуется с&nbsp;<strong style="color:#FFFFFF;">единорогом юности</strong> у&nbsp;Менотти.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 12: PINTEREST PALETTE ==================== -->
+<section class="slide slide--light" data-slide="12" data-theme="light" data-topic="Розовая палитра → ноты">
+  <div class="slide-inner">
+    <div class="eyebrow">Тема 5 · Палитра проекта</div>
+    <h2 class="title-lg">Семь оттенков розового — от&nbsp;малинового до&nbsp;белого</h2>
+
+    <div class="palette-wall">
+      <div class="swatch-col" style="background:#CF005D; color:#FFFFFF;">
+        <div class="swatch-num">01</div>
+        <div class="swatch-hex">#CF005D</div>
+      </div>
+      <div class="swatch-col" style="background:#DD4B75; color:#FFFFFF;">
+        <div class="swatch-num">02</div>
+        <div class="swatch-hex">#DD4B75</div>
+      </div>
+      <div class="swatch-col" style="background:#E8738F; color:#FFFFFF;">
+        <div class="swatch-num">03</div>
+        <div class="swatch-hex">#E8738F</div>
+      </div>
+      <div class="swatch-col" style="background:#F198AA; color:#250B18;">
+        <div class="swatch-num">04</div>
+        <div class="swatch-hex">#F198AA</div>
+      </div>
+      <div class="swatch-col" style="background:#F8BAC5; color:#250B18;">
+        <div class="swatch-num">05</div>
+        <div class="swatch-hex">#F8BAC5</div>
+      </div>
+      <div class="swatch-col" style="background:#FDDDE2; color:#250B18;">
+        <div class="swatch-num">06</div>
+        <div class="swatch-hex">#FDDDE2</div>
+      </div>
+      <div class="swatch-col" style="background:#FFFFFF; color:#250B18;">
+        <div class="swatch-num">07</div>
+        <div class="swatch-hex">#FFFFFF</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 13: CHORD MAPPING ==================== -->
+<section class="slide slide--dark" data-slide="13" data-theme="dark" data-topic="Розовая палитра → ноты">
+  <div class="slide-inner">
+    <div class="eyebrow">Тема 5 · Тональность ля мажор · открытые аккорды без баррэ</div>
+    <h2 class="title-lg">Чем светлее оттенок — тем воздушнее аккорд</h2>
+
+    <div class="chord-map-grid">
+      <div class="chord-map-card">
+        <div class="chord-map-chip" style="background:#CF005D"></div>
+        <div class="chord-map-name">Bm7</div>
+        <div class="chord-map-hex">#CF005D</div>
+        <div class="chord-map-mood">глубокий бархат</div>
+      </div>
+      <div class="chord-map-card">
+        <div class="chord-map-chip" style="background:#DD4B75"></div>
+        <div class="chord-map-name">E</div>
+        <div class="chord-map-hex">#DD4B75</div>
+        <div class="chord-map-mood">тёплый импульс</div>
+      </div>
+      <div class="chord-map-card">
+        <div class="chord-map-chip" style="background:#E8738F"></div>
+        <div class="chord-map-name">A</div>
+        <div class="chord-map-hex">#E8738F</div>
+        <div class="chord-map-mood">весенний центр</div>
+      </div>
+      <div class="chord-map-card">
+        <div class="chord-map-chip" style="background:#F198AA"></div>
+        <div class="chord-map-name">D</div>
+        <div class="chord-map-hex">#F198AA</div>
+        <div class="chord-map-mood">светлая опора</div>
+      </div>
+      <div class="chord-map-card">
+        <div class="chord-map-chip" style="background:#F8BAC5"></div>
+        <div class="chord-map-name">Dmaj7</div>
+        <div class="chord-map-hex">#F8BAC5</div>
+        <div class="chord-map-mood">мечтательный</div>
+      </div>
+      <div class="chord-map-card">
+        <div class="chord-map-chip" style="background:#FDDDE2"></div>
+        <div class="chord-map-name">Asus2</div>
+        <div class="chord-map-hex">#FDDDE2</div>
+        <div class="chord-map-mood">прозрачный воздух</div>
+      </div>
+      <div class="chord-map-card" style="border-color:rgba(255,255,255,0.5); background:rgba(255,255,255,0.09);">
+        <div class="chord-map-chip" style="background:#FFFFFF"></div>
+        <div class="chord-map-name">Amaj7</div>
+        <div class="chord-map-hex" style="color:#FFFFFF;">#FFFFFF</div>
+        <div class="chord-map-mood" style="color:#FFFFFF;">аккорд единорога</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 14: 7 PINK STRINGS (MAIN INTERACTIVE) ==================== -->
+<section class="slide slide--dark" data-slide="14" data-theme="dark" data-topic="Розовая палитра → ноты">
+  <div class="slide-inner">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap;">
+      <div>
+        <div class="eyebrow">Тема 5 · Главный интерактив</div>
+        <h2 class="title-lg">Семь розовых струн</h2>
+      </div>
+      <div style="font-size:14.5px; color:var(--p5); font-weight:600; padding-bottom:6px;">
+        Нажми на оттенок или клавиши 1–7 на клавиатуре
+      </div>
+    </div>
+
+    <div class="strings-stage" id="stringsStage">
+      <canvas class="strings-wave-canvas" id="stringsWaveCanvas"></canvas>
+      <div class="strings-list" id="stringsList">
+        <button type="button" class="pink-string-btn" data-chord-idx="0" style="--str-color:#CF005D; --str-glow:rgba(207,0,93,0.55);">
+          <span class="str-key">1</span>
+          <span class="str-swatch"></span>
+          <span class="str-chord">Bm7</span>
+          <span class="str-wire"></span>
+          <span class="str-label">#CF005D · бархат</span>
+        </button>
+        <button type="button" class="pink-string-btn" data-chord-idx="1" style="--str-color:#DD4B75; --str-glow:rgba(221,75,117,0.55);">
+          <span class="str-key">2</span>
+          <span class="str-swatch"></span>
+          <span class="str-chord">E</span>
+          <span class="str-wire"></span>
+          <span class="str-label">#DD4B75 · тепло</span>
+        </button>
+        <button type="button" class="pink-string-btn" data-chord-idx="2" style="--str-color:#E8738F; --str-glow:rgba(232,115,143,0.55);">
+          <span class="str-key">3</span>
+          <span class="str-swatch"></span>
+          <span class="str-chord">A</span>
+          <span class="str-wire"></span>
+          <span class="str-label">#E8738F · весна</span>
+        </button>
+        <button type="button" class="pink-string-btn" data-chord-idx="3" style="--str-color:#F198AA; --str-glow:rgba(241,152,170,0.55);">
+          <span class="str-key">4</span>
+          <span class="str-swatch"></span>
+          <span class="str-chord">D</span>
+          <span class="str-wire"></span>
+          <span class="str-label">#F198AA · лепесток</span>
+        </button>
+        <button type="button" class="pink-string-btn" data-chord-idx="4" style="--str-color:#F8BAC5; --str-glow:rgba(248,186,197,0.55);">
+          <span class="str-key">5</span>
+          <span class="str-swatch"></span>
+          <span class="str-chord">Dmaj7</span>
+          <span class="str-wire"></span>
+          <span class="str-label">#F8BAC5 · мечта</span>
+        </button>
+        <button type="button" class="pink-string-btn" data-chord-idx="5" style="--str-color:#FDDDE2; --str-glow:rgba(253,221,226,0.55);">
+          <span class="str-key">6</span>
+          <span class="str-swatch"></span>
+          <span class="str-chord">Asus2</span>
+          <span class="str-wire"></span>
+          <span class="str-label">#FDDDE2 · воздух</span>
+        </button>
+        <button type="button" class="pink-string-btn" data-chord-idx="6" style="--str-color:#FFFFFF; --str-glow:rgba(255,255,255,0.6);">
+          <span class="str-key">7</span>
+          <span class="str-swatch"></span>
+          <span class="str-chord">Amaj7</span>
+          <span class="str-wire"></span>
+          <span class="str-label">#FFFFFF · единорог</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 15: LIVE SCORE ==================== -->
+<section class="slide slide--light" data-slide="15" data-theme="light" data-topic="Розовая палитра → ноты">
+  <div class="slide-inner">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap;">
+      <div>
+        <div class="eyebrow">Тема 5 · Живая схема-партитура</div>
+        <h2 class="title-lg">Мелодия проекта</h2>
+      </div>
+      <button type="button" class="btn btn-primary" id="scorePlayBtn">
+        <span aria-hidden="true">▶</span> <span id="scorePlayLabel">Сыграть всю мелодию</span>
+      </button>
+    </div>
+
+    <div class="score-box">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+        <div style="font-size:15px; color:var(--ink-dark-muted);">
+          Перебор семи открытых аккордов в&nbsp;«розовом» ля мажоре · <strong style="color:var(--p1);">Bm7 → E → A → D → Dmaj7 → Asus2 → Amaj7</strong>
+        </div>
+        <div id="scoreNow" style="font-size:14px; font-weight:700; color:var(--p1);">Нажми «Сыграть» или кликни на любой такт</div>
+      </div>
+
+      <div class="score-bars" id="scoreBars">
+        <button type="button" class="score-bar" data-score-idx="0">
+          <div class="score-note-height"><div class="score-pillar" style="height:38px; background:#CF005D;"></div></div>
+          <div class="score-chord">Bm7</div>
+          <div class="score-hex">#CF005D</div>
+        </button>
+        <button type="button" class="score-bar" data-score-idx="1">
+          <div class="score-note-height"><div class="score-pillar" style="height:50px; background:#DD4B75;"></div></div>
+          <div class="score-chord">E</div>
+          <div class="score-hex">#DD4B75</div>
+        </button>
+        <button type="button" class="score-bar" data-score-idx="2">
+          <div class="score-note-height"><div class="score-pillar" style="height:62px; background:#E8738F;"></div></div>
+          <div class="score-chord">A</div>
+          <div class="score-hex">#E8738F</div>
+        </button>
+        <button type="button" class="score-bar" data-score-idx="3">
+          <div class="score-note-height"><div class="score-pillar" style="height:74px; background:#F198AA;"></div></div>
+          <div class="score-chord">D</div>
+          <div class="score-hex">#F198AA</div>
+        </button>
+        <button type="button" class="score-bar" data-score-idx="4">
+          <div class="score-note-height"><div class="score-pillar" style="height:86px; background:#F8BAC5;"></div></div>
+          <div class="score-chord">Dmaj7</div>
+          <div class="score-hex">#F8BAC5</div>
+        </button>
+        <button type="button" class="score-bar" data-score-idx="5">
+          <div class="score-note-height"><div class="score-pillar" style="height:98px; background:#FDDDE2;"></div></div>
+          <div class="score-chord">Asus2</div>
+          <div class="score-hex">#FDDDE2</div>
+        </button>
+        <button type="button" class="score-bar" data-score-idx="6">
+          <div class="score-note-height"><div class="score-pillar" style="height:108px; background:#FFFFFF;"></div></div>
+          <div class="score-chord">Amaj7</div>
+          <div class="score-hex">#FFFFFF</div>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 16: LA VIE EN ROSE ==================== -->
+<section class="slide slide--light" data-slide="16" data-theme="light" data-topic="Розовый в известной музыке">
+  <div class="slide-inner">
+    <div class="grid-2-wide">
+      <div>
+        <div class="eyebrow">Тема 6 · Мировая классика</div>
+        <h2 class="title-xl">«La Vie <span class="italic-accent">en rose</span>»</h2>
+        <p class="lead" style="margin-top:20px;">
+          «Жизнь в&nbsp;розовом» — образ счастья, нежности и&nbsp;надежды, ставший визитной карточкой Эдит Пиаф.
+        </p>
+
+        <div style="display:flex; gap:14px; margin-top:26px; flex-wrap:wrap;">
+          <div class="card" style="padding:16px 22px; flex:1; min-width:170px;">
+            <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--p1);">Написана / сингл</div>
+            <div style="font-family:var(--font-serif); font-size:34px; font-weight:700; margin-top:4px;">1945 / 1947</div>
+          </div>
+          <div class="card" style="padding:16px 22px; flex:1; min-width:170px;">
+            <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--p1);">Слова и музыка</div>
+            <div style="font-family:var(--font-serif); font-size:30px; font-weight:700; margin-top:6px;">Э. Пиаф · Луиги</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:36px 34px; text-align:center;">
+        <span class="card-tag">Признание</span>
+        <div style="font-family:var(--font-serif); font-size:48px; font-weight:700; color:var(--p1); line-height:1.08;">
+          Grammy Hall of Fame
+        </div>
+        <div style="font-family:var(--font-serif); font-size:36px; font-style:italic; color:var(--ink-dark); margin:10px 0 14px;">
+          1998
+        </div>
+        <p>Одна из&nbsp;самых узнаваемых песен XX&nbsp;века, где розовый — метафора светлого взгляда на&nbsp;мир.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 17: PINK FLOYD TRAP ==================== -->
+<section class="slide slide--dark" data-slide="17" data-theme="dark" data-topic="Розовый в известной музыке">
+  <div class="slide-inner">
+    <div class="eyebrow">Тема 6 · Ловушка названия</div>
+    <h2 class="title-xl">Pink Floyd — <span class="italic-accent">это не цвет!</span></h2>
+    <p class="lead" style="margin-top:16px;">
+      В научном проекте важно проверять даже очевидные названия. Сид Барретт соединил имена двух американских блюзменов:
+    </p>
+
+    <div class="grid-2" style="margin-top:32px; gap:28px;">
+      <div class="card" style="text-align:center; padding:34px 28px;">
+        <span class="card-tag">Блюзмен № 1</span>
+        <div style="font-family:var(--font-serif); font-size:44px; font-weight:700; color:var(--p5);">Пинк Андерсон</div>
+        <p style="margin-top:10px;">Пинкни «Пинк» Андерсон — американский блюзовый гитарист и&nbsp;певец.</p>
+      </div>
+      <div class="card" style="text-align:center; padding:34px 28px;">
+        <span class="card-tag">Блюзмен № 2</span>
+        <div style="font-family:var(--font-serif); font-size:44px; font-weight:700; color:#FFFFFF;">Флойд Кансил</div>
+        <p style="margin-top:10px;">Американский блюзмен; сначала группа хотела называться «The Pink Floyd Sound».</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 18: PINK AS MOOD CODE ==================== -->
+<section class="slide slide--light" data-slide="18" data-theme="light" data-topic="Розовый в известной музыке">
+  <div class="slide-inner">
+    <div class="eyebrow">Тема 6 · Обобщение</div>
+    <h2 class="title-lg" style="margin-bottom:28px;">Розовый в&nbsp;музыке — это код настроения</h2>
+
+    <div class="grid-3">
+      <div class="card" style="border-top:5px solid #FDDDE2;">
+        <span class="card-tag">Пастель · #FDDDE2</span>
+        <h3>Нежность</h3>
+        <p>Мягкость, спокойствие, высокий воздушный регистр и&nbsp;тихое звучание.</p>
+      </div>
+      <div class="card" style="border-top:5px solid #E8738F;">
+        <span class="card-tag">Весенний · #E8738F</span>
+        <h3>Ясность</h3>
+        <p>Светлый мажор, образ рассвета, надежды и&nbsp;вечной юности в&nbsp;ля мажоре.</p>
+      </div>
+      <div class="card" style="border-top:5px solid #CF005D;">
+        <span class="card-tag">Малиновый · #CF005D</span>
+        <h3>Энергия</h3>
+        <p>Насыщенный тембр, яркий ритм, уверенность и&nbsp;живой эмоциональный драйв.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 19: LIVE-SCHEME SYNTHESIS ==================== -->
+<section class="slide slide--dark" data-slide="19" data-theme="dark" data-topic="Финал">
+  <div class="slide-inner">
+    <div class="eyebrow">Тема 7 · Живая схема-синтез</div>
+    <h2 class="title-lg">Точка пересечения</h2>
+
+    <div class="synth-wrap">
+      <svg class="synth-svg" viewBox="0 0 1120 390" role="img" aria-label="Схема синтеза: образ единорога и оттенки розового сходятся в одном образе юности, чистоты и мечты">
+        <defs>
+          <linearGradient id="leftStream" gradientUnits="userSpaceOnUse" x1="295" y1="195" x2="452" y2="195">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+          </linearGradient>
+          <linearGradient id="rightStream" gradientUnits="userSpaceOnUse" x1="668" y1="195" x2="825" y2="195">
+            <stop offset="0%" stop-color="#F8BAC5" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#CF005D" stop-opacity="0.45"/>
+          </linearGradient>
+          <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+            <stop offset="55%" stop-color="#E8738F" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#190811" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Converging streams -->
+        <path d="M295 195 L446 195" fill="none" stroke="url(#leftStream)" stroke-width="2.6" stroke-dasharray="6 6"/>
+        <polygon points="444,189 456,195 444,201" fill="#FFFFFF"/>
+        <path d="M825 195 L674 195" fill="none" stroke="url(#rightStream)" stroke-width="2.6" stroke-dasharray="6 6"/>
+        <polygon points="676,189 664,195 676,201" fill="#F8BAC5"/>
+
+        <!-- Left Node: Unicorn -->
+        <g>
+          <rect x="24" y="88" width="270" height="214" rx="22" fill="rgba(255,245,248,0.05)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+          <text x="159" y="136" text-anchor="middle" fill="#FFFFFF" font-family="Cormorant Garamond, Georgia, serif" font-size="32" font-weight="700">Единорог</text>
+          <text x="159" y="176" text-anchor="middle" fill="#F8BAC5" font-family="Manrope, sans-serif" font-size="15">• Чистота белого и рог</text>
+          <text x="159" y="208" text-anchor="middle" fill="#F8BAC5" font-family="Manrope, sans-serif" font-size="15">• Юность поэта (Менотти)</text>
+          <text x="159" y="240" text-anchor="middle" fill="#F8BAC5" font-family="Manrope, sans-serif" font-size="15">• Хрустальные флажолеты</text>
+        </g>
+
+        <!-- Right Node: Pink Shades -->
+        <g>
+          <rect x="826" y="88" width="270" height="214" rx="22" fill="rgba(207,0,93,0.12)" stroke="rgba(248,186,197,0.36)" stroke-width="1.5"/>
+          <text x="961" y="136" text-anchor="middle" fill="#F8BAC5" font-family="Cormorant Garamond, Georgia, serif" font-size="32" font-weight="700">Оттенки розового</text>
+          <text x="961" y="176" text-anchor="middle" fill="#FFF5F8" font-family="Manrope, sans-serif" font-size="15">• Белый + красный</text>
+          <text x="961" y="208" text-anchor="middle" fill="#FFF5F8" font-family="Manrope, sans-serif" font-size="15">• Розовый ля мажор юности</text>
+          <text x="961" y="240" text-anchor="middle" fill="#FFF5F8" font-family="Manrope, sans-serif" font-size="15">• Высокий звук = светлее</text>
+        </g>
+
+        <!-- Center Convergence Crest -->
+        <circle class="synth-pulse" cx="560" cy="195" r="142" fill="url(#centerGlow)"/>
+        <circle cx="560" cy="195" r="106" fill="rgba(25,8,17,0.88)" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="560" cy="195" r="96" fill="none" stroke="#F8BAC5" stroke-width="1" stroke-dasharray="4 5"/>
+
+        <text x="560" y="186" text-anchor="middle" fill="#FFFFFF" font-family="Cormorant Garamond, Georgia, serif" font-size="32" font-weight="700">Юность</text>
+        <text x="560" y="218" text-anchor="middle" fill="#F8BAC5" font-family="Cormorant Garamond, Georgia, serif" font-size="26" font-style="italic">чистота · мечта</text>
+        <text x="560" y="252" text-anchor="middle" fill="#FDDDE2" font-family="Manrope, sans-serif" font-size="13" font-weight="700">A-dur · Amaj7</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 20: FINALE ==================== -->
+<section class="slide slide--dark" data-slide="20" data-theme="dark" data-topic="Финал">
+  <div class="slide-inner" style="align-items:center; text-align:center;">
+    <div class="eyebrow">Тема 7 · Седьмой оттенок палитры · #FFFFFF</div>
+    <figure class="engraving-frame engraving-frame--finale">
+      <img class="engraving-img" src="assets/unicorn-cover.jpg" alt="Гравюра единорога — аккорд чистоты Amaj7" />
+    </figure>
+    <h2 class="title-xl" style="max-width:860px;">Финальный белый аккорд <span class="italic-accent">Amaj7</span></h2>
+    <p class="lead" style="margin:14px auto 24px; text-align:center;">
+      Чистый белый — седьмая ступень нашей розовой шкалы и&nbsp;аккорд единорога. Спасибо за&nbsp;внимание!
+    </p>
+
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <button type="button" class="btn btn-pearl" id="finalChordBtn" style="padding:16px 32px; font-size:16px;">
+        <span aria-hidden="true">♪</span> Сыграть финальный аккорд единорога
+      </button>
+      <button type="button" class="btn btn-ghost-dark" id="openSourcesBtn" style="padding:16px 26px; font-size:15px;">
+        Источники исследования
+      </button>
+    </div>
+
+    <div class="cover-ribbon" style="margin:28px auto 0; width:360px; height:8px;" aria-hidden="true">
+      <span style="background:#CF005D"></span>
+      <span style="background:#DD4B75"></span>
+      <span style="background:#E8738F"></span>
+      <span style="background:#F198AA"></span>
+      <span style="background:#F8BAC5"></span>
+      <span style="background:#FDDDE2"></span>
+      <span style="background:#FFFFFF"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SOURCES MODAL ==================== -->
+<div class="modal-backdrop" id="sourcesModal" role="dialog" aria-modal="true" aria-labelledby="sourcesTitle">
+  <div class="modal-dialog">
+    <div class="modal-head">
+      <h3 id="sourcesTitle" style="font-size:32px; color:var(--ink-dark);">Источники исследования</h3>
+      <button type="button" class="modal-close" id="closeSourcesBtn" aria-label="Закрыть окно">×</button>
+    </div>
+    <ul class="sources-list">
+      <li><strong>Хроместезия и цветной слух:</strong> Wikipedia — Chromesthesia · <a href="https://en.wikipedia.org/wiki/Chromesthesia" target="_blank" rel="noopener">en.wikipedia.org/wiki/Chromesthesia</a></li>
+      <li><strong>Распространённость синестезии (~4,4 %, Simner et al., 2006):</strong> University of Sussex · <a href="https://www.sussex.ac.uk/synaesthesia/faq" target="_blank" rel="noopener">sussex.ac.uk/synaesthesia/faq</a></li>
+      <li><strong>Связь музыки, эмоций и цвета (Palmer et al., PNAS 2013):</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3670360/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC3670360</a></li>
+      <li><strong>Высота звука и светлота цвета (Spence, 2011):</strong> <a href="https://link.springer.com/article/10.3758/s13414-010-0073-7" target="_blank" rel="noopener">link.springer.com/article/10.3758/s13414-010-0073-7</a></li>
+      <li><strong>Луи-Бертран Кастель, «клавесин для глаз» (1725):</strong> <a href="https://en.wikipedia.org/wiki/Louis_Bertrand_Castel" target="_blank" rel="noopener">en.wikipedia.org/wiki/Louis_Bertrand_Castel</a></li>
+      <li><strong>А. Н. Скрябин, «Прометей» и партия Luce (1910):</strong> <a href="https://en.wikipedia.org/wiki/Prometheus:_The_Poem_of_Fire" target="_blank" rel="noopener">en.wikipedia.org/wiki/Prometheus:_The_Poem_of_Fire</a></li>
+      <li><strong>Таблицы цветов Скрябина (Gawboy &amp; Townsend, MTO 2012):</strong> <a href="https://mtosmt.org/issues/mto.12.18.2/mto.12.18.2.gawboy_townsend.html" target="_blank" rel="noopener">mtosmt.org/issues/mto.12.18.2/mto.12.18.2.gawboy_townsend.html</a></li>
+      <li><strong>Римский-Корсаков (розовый A-dur, «Снегурочка») и К. Сараджев:</strong> <a href="https://donshar.ru/tsvet-not-u-rimskogo-korsakova/" target="_blank" rel="noopener">donshar.ru/tsvet-not-u-rimskogo-korsakova</a></li>
+      <li><strong>Теория цвета И. Ньютона:</strong> The Scientist · <a href="https://www.the-scientist.com/foundations/newtons-color-theory-ca-1665-31931" target="_blank" rel="noopener">the-scientist.com/foundations/newtons-color-theory-ca-1665-31931</a></li>
+      <li><strong>Единороги в музыке (Тибо Шампанский, Лео Брауэр, Алек Рот, Борхес):</strong> Interlude · <a href="https://interlude.hk/mythical-creatures-unicorns/" target="_blank" rel="noopener">interlude.hk/mythical-creatures-unicorns</a></li>
+      <li><strong>Джан Карло Менотти, «Единорог, Горгона и Мантикора» (1956):</strong> <a href="https://en.wikipedia.org/wiki/The_Unicorn,_the_Gorgon,_and_the_Manticore" target="_blank" rel="noopener">en.wikipedia.org/wiki/The_Unicorn,_the_Gorgon,_and_the_Manticore</a></li>
+      <li><strong>Шел Сильверстайн / The Irish Rovers — «The Unicorn» (1968):</strong> <a href="https://en.wikipedia.org/wiki/The_Unicorn_(song)" target="_blank" rel="noopener">en.wikipedia.org/wiki/The_Unicorn_(song)</a></li>
+      <li><strong>«Последний единорог» (1982, Джимми Уэбб, America, LSO):</strong> <a href="https://en.wikipedia.org/wiki/The_Last_Unicorn_(album)" target="_blank" rel="noopener">en.wikipedia.org/wiki/The_Last_Unicorn_(album)</a></li>
+      <li><strong>Миф о единороге, Ктесий и бивень нарвала:</strong> <a href="https://ru.wikipedia.org/wiki/%D0%95%D0%B4%D0%B8%D0%BD%D0%BE%D1%80%D0%BE%D0%B3" target="_blank" rel="noopener">ru.wikipedia.org/wiki/Единорог</a></li>
+      <li><strong>Эдит Пиаф — «La Vie en rose» (1945/1947, Луиги, Grammy Hall of Fame):</strong> <a href="https://en.wikipedia.org/wiki/La_Vie_en_rose" target="_blank" rel="noopener">en.wikipedia.org/wiki/La_Vie_en_rose</a></li>
+      <li><strong>Происхождение названия Pink Floyd (Пинк Андерсон и Флойд Кансил):</strong> <a href="https://americansongwriter.com/how-pink-floyd-chose-their-name-plus-the-names-that-didnt-make-the-cut/" target="_blank" rel="noopener">americansongwriter.com/how-pink-floyd-chose-their-name</a></li>
+      <li><strong>Культурная символика оттенков розового:</strong> <a href="https://symbolopedia.com/ru/pink-color-symbolism-meaning/" target="_blank" rel="noopener">symbolopedia.com/ru/pink-color-symbolism-meaning</a></li>
+    </ul>
+  </div>
+</div>
+
+  </main>
+
+  <!-- Presenter Notes Drawer -->
+  <aside class="notes-drawer" id="notesDrawer" aria-label="Шпаргалка ведущего">
+    <div class="notes-head">
+      <span>Шпаргалка речи (5 минут)</span>
+      <span id="notesSlideNum">Слайд 1 / 20</span>
+    </div>
+    <div class="notes-body" id="notesBody"></div>
+  </aside>
+
+  <!-- Navigation Arrows & Progress Bar -->
+  <div class="nav-arrows">
+    <button type="button" class="nav-btn" id="prevBtn" aria-label="Предыдущий слайд">←</button>
+    <button type="button" class="nav-btn" id="nextBtn" aria-label="Следующий слайд">→</button>
+  </div>
+  <div class="hud-bottom">
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <script>
+(function (global) {
+  'use strict';
+
+  var CHORDS = [
+    {
+      id: 0,
+      hex: '#CF005D',
+      name: 'Bm7',
+      mood: 'глубокий малиновый · бархат',
+      notes: [123.47, 220.00, 293.66, 369.99, 440.00] // B2 A3 D4 F#4 A4
+    },
+    {
+      id: 1,
+      hex: '#DD4B75',
+      name: 'E',
+      mood: 'ягодный · тёплое движение',
+      notes: [82.41, 164.81, 207.65, 246.94, 329.63] // E2 E3 G#3 B3 E4
+    },
+    {
+      id: 2,
+      hex: '#E8738F',
+      name: 'A',
+      mood: 'кораллово-розовый · весенний A-dur',
+      notes: [110.00, 164.81, 220.00, 277.18, 329.63] // A2 E3 A3 C#4 E4
+    },
+    {
+      id: 3,
+      hex: '#F198AA',
+      name: 'D',
+      mood: 'лепесток · светлая опора',
+      notes: [146.83, 220.00, 293.66, 369.99, 440.00] // D3 A3 D4 F#4 A4
+    },
+    {
+      id: 4,
+      hex: '#F8BAC5',
+      name: 'Dmaj7',
+      mood: 'пастельный · мечтательное сияние',
+      notes: [146.83, 220.00, 277.18, 369.99, 440.00] // D3 A3 C#4 F#4 A4
+    },
+    {
+      id: 5,
+      hex: '#FDDDE2',
+      name: 'Asus2',
+      mood: 'розовый туман · воздушный простор',
+      notes: [110.00, 164.81, 220.00, 246.94, 329.63] // A2 E3 A3 B3 E4
+    },
+    {
+      id: 6,
+      hex: '#FFFFFF',
+      name: 'Amaj7',
+      mood: 'чистый белый · аккорд единорога',
+      notes: [110.00, 164.81, 207.65, 277.18, 329.63, 440.00] // A2 E3 G#3 C#4 E4 A4
+    }
+  ];
+
+  var ctx = null;
+  var masterGain = null;
+  var reverbNode = null;
+  var reverbGain = null;
+  var compressor = null;
+  var unlocked = false;
+
+  var bgPlaying = false;
+  var bgTimer = null;
+  var bgStep = 0;
+
+  var scorePlaying = false;
+  var scoreTimer = null;
+  var scoreStep = 0;
+  var scoreListener = null;
+  var bgStateListener = null;
+
+  function ensureContext() {
+    if (!ctx) {
+      var AudioCtx = global.AudioContext || global.webkitAudioContext;
+      if (!AudioCtx) return null;
+      ctx = new AudioCtx();
+
+      compressor = ctx.createDynamicsCompressor();
+      compressor.threshold.value = -18;
+      compressor.knee.value = 14;
+      compressor.ratio.value = 3.2;
+      compressor.attack.value = 0.004;
+      compressor.release.value = 0.18;
+      compressor.connect(ctx.destination);
+
+      masterGain = ctx.createGain();
+      masterGain.gain.value = 0.78;
+      masterGain.connect(compressor);
+
+      // Warm procedural concert hall impulse
+      reverbNode = ctx.createConvolver();
+      var rate = ctx.sampleRate;
+      var length = Math.floor(rate * 2.1);
+      var impulse = ctx.createBuffer(2, length, rate);
+      for (var ch = 0; ch < 2; ch++) {
+        var data = impulse.getChannelData(ch);
+        for (var i = 0; i < length; i++) {
+          var decay = Math.pow(1 - i / length, 2.8);
+          data[i] = (Math.random() * 2 - 1) * decay * 0.42;
+        }
+      }
+      reverbNode.buffer = impulse;
+
+      reverbGain = ctx.createGain();
+      reverbGain.gain.value = 0.24;
+      reverbNode.connect(reverbGain);
+      reverbGain.connect(masterGain);
+    }
+    return ctx;
+  }
+
+  function unlockAudio() {
+    var ac = ensureContext();
+    if (!ac) return Promise.resolve(null);
+    var resumePromise = (ac.state === 'suspended' || ac.state === 'interrupted')
+      ? ac.resume()
+      : Promise.resolve();
+    return resumePromise.then(function () {
+      if (!unlocked) {
+        var buffer = ac.createBuffer(1, 1, ac.sampleRate);
+        var src = ac.createBufferSource();
+        src.buffer = buffer;
+        src.connect(ac.destination);
+        src.start(0);
+        unlocked = true;
+      }
+      return ac;
+    }).catch(function () { return ac; });
+  }
+
+  function whenAudioReady(fn) {
+    unlockAudio().then(function (ac) {
+      if (ac) fn(ac);
+    });
+  }
+
+  // Warm nylon/acoustic guitar plucked string synthesis
+  function pluckString(freq, startTime, duration, velocity) {
+    var ac = ensureContext();
+    if (!ac) return;
+    if (ac.state !== 'running') {
+      unlockAudio();
+    }
+
+    var t0 = startTime || (ac.currentTime + 0.02);
+    var dur = duration || 2.4;
+    var vel = velocity || 0.22;
+
+    var out = ac.createGain();
+    out.gain.setValueAtTime(0.0001, t0);
+    out.gain.linearRampToValueAtTime(vel, t0 + 0.012);
+    out.gain.exponentialRampToValueAtTime(vel * 0.42, t0 + 0.22);
+    out.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+    // Body warmth filter (bright attack softening into warm wood)
+    var filter = ac.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(Math.min(freq * 7.5, 4200), t0);
+    filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 2.1, 520), t0 + dur * 0.75);
+    filter.Q.value = 1.2;
+
+    // Fundamental + warm second harmonic
+    var osc1 = ac.createOscillator();
+    osc1.type = 'triangle';
+    osc1.frequency.setValueAtTime(freq, t0);
+
+    var osc2 = ac.createOscillator();
+    osc2.type = 'sawtooth';
+    osc2.frequency.setValueAtTime(freq * 1.0018, t0);
+
+    var osc2Gain = ac.createGain();
+    osc2Gain.gain.value = 0.16;
+
+    osc1.connect(filter);
+    osc2.connect(osc2Gain);
+    osc2Gain.connect(filter);
+
+    filter.connect(out);
+    out.connect(masterGain);
+    if (reverbNode) out.connect(reverbNode);
+
+    osc1.start(t0);
+    osc2.start(t0);
+    osc1.stop(t0 + dur + 0.05);
+    osc2.stop(t0 + dur + 0.05);
+  }
+
+  // Crystalline guitar harmonic (flajolet) for Slide 4 & Unicorn chord shimmer
+  function playHarmonic(fret) {
+    var ac = ensureContext();
+    if (!ac) return;
+    if (ac.state !== 'running') unlockAudio();
+
+    var freqMap = {
+      12: 659.25, // E5 (1/2 string)
+      7: 987.77,  // B5 (1/3 string)
+      5: 1318.51  // E6 (1/4 string)
+    };
+    var freq = freqMap[fret] || 659.25;
+    var t0 = ac.currentTime + 0.02;
+    var dur = 3.2;
+
+    var env = ac.createGain();
+    env.gain.setValueAtTime(0.0001, t0);
+    env.gain.linearRampToValueAtTime(0.24, t0 + 0.015);
+    env.gain.exponentialRampToValueAtTime(0.08, t0 + 0.55);
+    env.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+    var sineMain = ac.createOscillator();
+    sineMain.type = 'sine';
+    sineMain.frequency.setValueAtTime(freq, t0);
+
+    var bellOver = ac.createOscillator();
+    bellOver.type = 'sine';
+    bellOver.frequency.setValueAtTime(freq * 2, t0);
+
+    var bellGain = ac.createGain();
+    bellGain.gain.setValueAtTime(0.16, t0);
+    bellGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.45);
+
+    sineMain.connect(env);
+    bellOver.connect(bellGain);
+    bellGain.connect(env);
+
+    env.connect(masterGain);
+    if (reverbNode) env.connect(reverbNode);
+
+    sineMain.start(t0);
+    bellOver.start(t0);
+    sineMain.stop(t0 + dur + 0.05);
+    bellOver.stop(t0 + 0.5);
+  }
+
+  function playChord(index, opts) {
+    var ac = ensureContext();
+    if (!ac) return;
+    if (ac.state !== 'running') unlockAudio();
+
+    var chord = CHORDS[index % CHORDS.length];
+    var spread = (opts && opts.spread) || 0.085;
+    var velocity = (opts && opts.velocity) || 0.2;
+    var duration = (opts && opts.duration) || 2.8;
+    var now = ac.currentTime + 0.02;
+
+    chord.notes.forEach(function (freq, i) {
+      pluckString(freq, now + i * spread, duration, velocity * (i === 0 ? 1.15 : 0.92));
+    });
+
+    // Subtle crystalline unicorn harmonic on the 7th white chord Amaj7
+    if (chord.id === 6 && (!opts || opts.sparkle !== false)) {
+      var sparkleTime = now + chord.notes.length * spread + 0.06;
+      var env = ac.createGain();
+      env.gain.setValueAtTime(0.0001, sparkleTime);
+      env.gain.linearRampToValueAtTime(0.09, sparkleTime + 0.02);
+      env.gain.exponentialRampToValueAtTime(0.0001, sparkleTime + 2.4);
+
+      var osc = ac.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(1318.51, sparkleTime); // E6 harmonic shimmer
+      osc.connect(env);
+      env.connect(masterGain);
+      if (reverbNode) env.connect(reverbNode);
+      osc.start(sparkleTime);
+      osc.stop(sparkleTime + 2.5);
+    }
+  }
+
+  function notifyBg() {
+    if (typeof bgStateListener === 'function') {
+      bgStateListener(bgPlaying);
+    }
+  }
+
+  function stopBgMelody() {
+    bgPlaying = false;
+    if (bgTimer) {
+      clearInterval(bgTimer);
+      bgTimer = null;
+    }
+    notifyBg();
+  }
+
+  function startBgMelody() {
+    stopScore();
+    unlockAudio();
+    bgPlaying = true;
+    bgStep = 0;
+    notifyBg();
+
+    playChord(bgStep, { spread: 0.14, velocity: 0.11, duration: 2.8, sparkle: false });
+    bgStep = (bgStep + 1) % CHORDS.length;
+
+    bgTimer = setInterval(function () {
+      if (!bgPlaying) return;
+      playChord(bgStep, { spread: 0.14, velocity: 0.11, duration: 2.8, sparkle: false });
+      bgStep = (bgStep + 1) % CHORDS.length;
+    }, 2400);
+  }
+
+  function toggleBgMelody() {
+    if (bgPlaying) {
+      stopBgMelody();
+    } else {
+      startBgMelody();
+    }
+    return bgPlaying;
+  }
+
+  function stopScore() {
+    scorePlaying = false;
+    if (scoreTimer) {
+      clearInterval(scoreTimer);
+      scoreTimer = null;
+    }
+    if (typeof scoreListener === 'function') {
+      scoreListener(-1, false);
+    }
+  }
+
+  function toggleScore() {
+    if (scorePlaying) {
+      stopScore();
+      return false;
+    }
+    stopBgMelody();
+    unlockAudio();
+    scorePlaying = true;
+    scoreStep = 0;
+
+    function tick() {
+      if (!scorePlaying) return;
+      var current = scoreStep;
+      playChord(current, { spread: 0.11, velocity: 0.21, duration: 2.9, sparkle: true });
+      if (typeof scoreListener === 'function') {
+        scoreListener(current, true);
+      }
+      scoreStep = (scoreStep + 1) % CHORDS.length;
+    }
+
+    tick();
+    scoreTimer = setInterval(tick, 2000);
+    return true;
+  }
+
+  function bindUnlock() {
+    var unlock = function () { unlockAudio(); };
+    global.addEventListener('pointerdown', unlock, { passive: true });
+    global.addEventListener('keydown', unlock);
+    global.addEventListener('touchstart', unlock, { passive: true });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && ctx && ctx.state !== 'running') unlockAudio();
+    });
+  }
+  bindUnlock();
+
+  global.PinkAudio = {
+    CHORDS: CHORDS,
+    unlock: unlockAudio,
+    playChord: playChord,
+    playHarmonic: playHarmonic,
+    toggleBgMelody: toggleBgMelody,
+    stopBgMelody: stopBgMelody,
+    isBgPlaying: function () { return bgPlaying; },
+    toggleScore: toggleScore,
+    stopScore: stopScore,
+    isScorePlaying: function () { return scorePlaying; },
+    onScoreStep: function (fn) { scoreListener = fn; },
+    onBgState: function (fn) { bgStateListener = fn; }
+  };
+})(window);
+
+  </script>
+  <script>
+(function () {
+  'use strict';
+
+  var NOTES = {
+    1: '0:00–0:15 · «Здравствуйте! Мой проект посвящён двум, на первый взгляд, совершенно разным темам в музыке — мифическому единорогу и оттенкам розового цвета. Я хочу показать, как они неожиданно сходятся в одном звучании — и вы сможете услышать это прямо сейчас». (Можно нажать «♪ Включить розовую мелодию» на тихой громкости.)',
+    2: '0:15–0:30 · «Образ единорога в музыке прошёл путь через восемь столетий: от рыцарской любви в XIII веке — через символ юности поэта в 1956 году — к легендарной песне 1968 года и симфонической сказке 1982 года».',
+    3: '0:30–0:45 · «В XIII веке трувер Тибо Шампанский пел: «Я как единорог, в восторге перед тобой» — это образ чистой безответной любви. А в 1956 году Джан Карло Менотти сделал единорога символом юности и мечты поэта в мадригальной басне «Единорог, Горгона и Мантикора»».',
+    4: '0:45–1:00 · «Композиторы XX века искали для единорога особый тембр. Лео Брауэр написал дуэт для двух гитар по книге Борхеса, а Алек Рот передал его таинственный мир через гитарные флажолеты — послушайте, как хрустально они звучат». (Кликнуть 1–2 лада на струне!)',
+    5: '1:00–1:15 · «В популярной культуре песня «The Unicorn» Шела Сильверстайна в исполнении The Irish Rovers разошлась тиражом 8 миллионов копий. А в 1982 году музыка Джимми Уэбба, группы America и Лондонского симфонического оркестра оживила средневековые шпалеры в «Последнем единороге»».',
+    6: '1:15–1:28 · «Мы привыкли считать единорога чисто белым символом чистоты и изящества, чей спиральный рог — на самом деле часто бивень нарвала — якобы защищал от яда».',
+    7: '1:28–1:42 · «Но самое первое западное описание у грека Ктесия в V веке до нашей эры и у Борхеса совсем не однотонное: белое тело, пурпурно-красная голова, голубые глаза и трёхцветный рог — белый у основания, чёрный посередине и красный на кончике».',
+    8: '1:42–1:55 · «Именно здесь рождается мостик к цвету: в радуге Ньютона розового нет, он получается только смешением. Чистота белого и живая энергия красного дают всю шкалу оттенков розового».',
+    9: '1:55–2:10 · «Можно ли по-настоящему связать цвет и звук? Около 4,4% людей — синестеты, они непроизвольно видят цвет при звуке, и у каждого пары свои. Но наука открыла общий закон для всех: высокие звуки кажутся светлее, а низкие — темнее».',
+    10: '2:10–2:25 · «С XVIII века музыканты спорили о точных таблицах: Кастель в 1725 году построил «клавесин для глаз» из 60 цветных стёкол, а Скрябин вписал партию света в «Прометей». Посмотрите, как одна тональность меняет цвет у Скрябина, Римского-Корсакова и Сараджева». (Кликнуть переключатель систем!)',
+    11: '2:25–2:40 · «Но для нашего проекта главная находка — Римский-Корсаков. Ля мажор он называл «ясным, весенним, розовым — цветом вечной юности». В «Снегурочке» Весна-красна выходит в розовом ля мажоре, в отличие от «синего» ми мажора Снегурочки. Это прямая рифма с единорогом юности у Менотти!»',
+    12: '2:40–2:52 · «Чтобы перевести это в живую музыку, я взяла градиент из семи оттенков розового — от глубокого малинового #CF005D до чистого белого #FFFFFF».',
+    13: '2:52–3:07 · «Я соединила два принципа: «розовую» тональность ля мажор и научный закон «чем светлее цвет — тем выше и воздушнее звук». Так семь оттенков превратились в семь открытых гитарных аккордов — от бархатного Bm7 до светлого белого Amaj7».',
+    14: '3:07–3:30 · «Давайте послушаем, как звучит каждый оттенок на струнах». (Нажать по очереди несколько струн или клавиши 1–7, показав переход от малинового к белому.)',
+    15: '3:30–3:55 · «А когда мы собираем все семь оттенков в единую партитуру, получается целая мелодия проекта». (Нажать «▶ Сыграть всю мелодию» и дать прозвучать 1 круг — ~14 секунд.)',
+    16: '3:55–4:08 · «В мировой музыке розовый тоже стал символом настроения. «La Vie en rose» Эдит Пиаф 1945 года на музыку Луиги означает «жизнь в розовом» — образ счастья и надежды, отмеченный премией Grammy Hall of Fame».',
+    17: '4:08–4:22 · «Но в исследовании важно проверять даже очевидные названия: группа Pink Floyd — это ловушка. Сид Барретт сложил имена двух американских блюзменов — Пинка Андерсона и Флойда Кансила. Розовый здесь — вообще не цвет!»',
+    18: '4:22–4:35 · «Итак, розовый в музыке — это не буквальная краска одной ноты, а код настроения: от весенней ясности и нежности пастели до яркой энергии малинового».',
+    19: '4:35–4:48 · «В итоге две линии проекта сходятся в одной точке: единорог — символ юности, чистоты и хрустальных флажолетов — и розовый ля мажор «вечной юности» говорят об одном и том же светлом чувстве».',
+    20: '4:48–5:00 · «И завершить я хочу седьмым, белым аккордом нашей палитры — Amaj7, аккордом единорога. Спасибо за внимание!» (Нажать «♪ Сыграть финальный аккорд единорога». При вопросах открыть «Источники исследования».)'
+  };
+
+  var SYSTEMS = {
+    scriabin: {
+      summary: 'По квинтовому кругу: До — красный, Ля — зелёный',
+      keys: {
+        C: { color: '#D92626', label: 'Красный (интенсивный)' },
+        D: { color: '#F2D03B', label: 'Жёлтый' },
+        A: { color: '#3AA357', label: 'Зелёный' },
+        E: { color: '#90C8E8', label: 'Небесно-голубой' }
+      }
+    },
+    rimsky: {
+      summary: 'Главная находка: До — белый, Ля мажор — весенний розовый!',
+      keys: {
+        C: { color: '#FFFFFF', label: 'Белый' },
+        D: { color: '#F5DA6B', label: 'Дневной, солнечный, желтоватый' },
+        A: { color: '#F198AA', label: 'Ясный, весенний, розовый (юность)' },
+        E: { color: '#1F4E9E', label: 'Синий, сапфировый, ночной' }
+      }
+    },
+    saradzhev: {
+      summary: 'Пример субъективности: До мажор у К. Сараджева — чёрный',
+      keys: {
+        C: { color: '#1A171C', label: 'Чёрный (индивидуальное восприятие)' },
+        D: { color: '#B8A8B0', label: 'Личная шкала оттенков' },
+        A: { color: '#B8A8B0', label: 'Не совпадает со Скрябиным' },
+        E: { color: '#B8A8B0', label: 'Единого «правильного» цвета нет' }
+      }
+    }
+  };
+
+  var EVO_BADGES = {
+    1: 'XIII век · Рыцарская песня',
+    2: '1956 · Мадригальная басня',
+    3: '1968 · Хит на 8 млн копий',
+    4: '1982 · Симфоническая сказка'
+  };
+
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var current = 1;
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var hudCounter = document.getElementById('hudCounter');
+  var hudTopic = document.getElementById('hudTopic');
+  var progressFill = document.getElementById('progressFill');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var notesDrawer = document.getElementById('notesDrawer');
+  var notesBody = document.getElementById('notesBody');
+  var notesSlideNum = document.getElementById('notesSlideNum');
+  var hudMelodyBtn = document.getElementById('hudMelodyBtn');
+
+  // Live-scheme timers
+  var evoTimer = null;
+  var evoStep = 1;
+  var ctTimer = null;
+  var ctStep = 1;
+
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function setEvoStep(step) {
+    evoStep = step;
+    var canvas = document.getElementById('evoCanvas');
+    var badge = document.getElementById('evoBadge');
+    if (canvas) canvas.setAttribute('data-step', String(step));
+    if (badge) badge.textContent = EVO_BADGES[step] || '';
+    var items = document.querySelectorAll('#evoSteps .ls-step-item');
+    items.forEach(function (el) {
+      el.classList.toggle('is-active', Number(el.getAttribute('data-evo-step')) === step);
+    });
+  }
+
+  function startEvoLoop() {
+    stopEvoLoop();
+    var freeze = Number(new URLSearchParams(window.location.search).get('evo'));
+    if (freeze >= 1 && freeze <= 4) {
+      setEvoStep(freeze);
+      return;
+    }
+    if (reducedMotion) {
+      setEvoStep(4);
+      return;
+    }
+    setEvoStep(1);
+    evoTimer = setInterval(function () {
+      setEvoStep(evoStep >= 4 ? 1 : evoStep + 1);
+    }, 3200);
+  }
+
+  function stopEvoLoop() {
+    if (evoTimer) { clearInterval(evoTimer); evoTimer = null; }
+  }
+
+  function setCtesiasStep(step) {
+    ctStep = step;
+    var stage = document.getElementById('ctesiasStage');
+    if (stage) stage.setAttribute('data-step', String(step));
+    var items = document.querySelectorAll('#ctesiasLegend .ct-item');
+    items.forEach(function (el) {
+      el.classList.toggle('is-active', Number(el.getAttribute('data-ct-step')) === step);
+    });
+  }
+
+  function startCtesiasLoop() {
+    stopCtesiasLoop();
+    var freeze = Number(new URLSearchParams(window.location.search).get('ct'));
+    if (freeze >= 1 && freeze <= 4) {
+      setCtesiasStep(freeze);
+      return;
+    }
+    if (reducedMotion) {
+      setCtesiasStep(4);
+      return;
+    }
+    setCtesiasStep(1);
+    ctTimer = setInterval(function () {
+      setCtesiasStep(ctStep >= 4 ? 1 : ctStep + 1);
+    }, 3000);
+  }
+
+  function stopCtesiasLoop() {
+    if (ctTimer) { clearInterval(ctTimer); ctTimer = null; }
+  }
+
+  function goToSlide(n) {
+    var target = Math.max(1, Math.min(total, n));
+    current = target;
+
+    slides.forEach(function (s, idx) {
+      s.classList.toggle('is-active', idx + 1 === current);
+    });
+
+    var activeSlide = slides[current - 1];
+    var theme = activeSlide.getAttribute('data-theme') || 'dark';
+    var topic = activeSlide.getAttribute('data-topic') || '';
+    document.body.setAttribute('data-theme', theme);
+
+    if (hudCounter) hudCounter.textContent = pad2(current) + ' / ' + pad2(total);
+    if (hudTopic) hudTopic.textContent = topic;
+    if (progressFill) progressFill.style.width = ((current / total) * 100) + '%';
+    if (prevBtn) prevBtn.disabled = current === 1;
+    if (nextBtn) nextBtn.disabled = current === total;
+
+    if (notesBody) notesBody.textContent = NOTES[current] || '';
+    if (notesSlideNum) notesSlideNum.textContent = 'Слайд ' + current + ' / ' + total;
+
+    if (current === 2) startEvoLoop(); else stopEvoLoop();
+    if (current === 7) startCtesiasLoop(); else stopCtesiasLoop();
+    if (current !== 15 && window.PinkAudio && window.PinkAudio.isScorePlaying()) {
+      window.PinkAudio.stopScore();
+    }
+
+    if (window.history && window.history.replaceState) {
+      try { window.history.replaceState(null, '', '#slide-' + current); } catch (e) {}
+    }
+  }
+
+  // ===== AUDIO HUD SYNC =====
+  function syncMelodyButtons(isPlaying) {
+    if (hudMelodyBtn) {
+      hudMelodyBtn.classList.toggle('is-playing', isPlaying);
+      hudMelodyBtn.setAttribute('aria-pressed', String(isPlaying));
+      var span = hudMelodyBtn.querySelector('[data-hud-melody-text]');
+      if (span) span.textContent = isPlaying ? 'Мелодия играет' : 'Мелодия';
+    }
+    document.querySelectorAll('[data-melody-label]').forEach(function (el) {
+      el.textContent = isPlaying ? 'Остановить мелодию' : 'Включить розовую мелодию';
+    });
+  }
+
+  if (window.PinkAudio) {
+    window.PinkAudio.onBgState(syncMelodyButtons);
+  }
+
+  document.querySelectorAll('[data-action="toggle-bg-melody"]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (window.PinkAudio) window.PinkAudio.toggleBgMelody();
+    });
+  });
+
+  document.querySelectorAll('[data-action="next-slide"]').forEach(function (btn) {
+    btn.addEventListener('click', function () { goToSlide(current + 1); });
+  });
+
+  if (prevBtn) prevBtn.addEventListener('click', function () { goToSlide(current - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { goToSlide(current + 1); });
+
+  // ===== NOTES & FULLSCREEN =====
+  function toggleNotes() {
+    if (!notesDrawer) return;
+    notesDrawer.classList.toggle('is-open');
+  }
+
+  var notesBtn = document.getElementById('hudNotesBtn');
+  if (notesBtn) notesBtn.addEventListener('click', toggleNotes);
+
+  var fsBtn = document.getElementById('hudFsBtn');
+  function toggleFullscreen() {
+    var root = document.documentElement;
+    var active = document.fullscreenElement || document.webkitFullscreenElement;
+    if (!active) {
+      var req = root.requestFullscreen || root.webkitRequestFullscreen;
+      if (req) {
+        try {
+          var result = req.call(root);
+          if (result && result.catch) result.catch(function () {});
+        } catch (err) {}
+      }
+    } else {
+      var exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) {
+        try {
+          var exitResult = exit.call(document);
+          if (exitResult && exitResult.catch) exitResult.catch(function () {});
+        } catch (err2) {}
+      }
+    }
+  }
+  if (fsBtn) fsBtn.addEventListener('click', toggleFullscreen);
+
+  // ===== SLIDE 4: HARMONICS =====
+  var harmonicStatus = document.getElementById('harmonicStatus');
+  var harmonicWavePath = document.getElementById('harmonicWavePath');
+  var harmonicMeta = {
+    12: { text: '12-й лад · 1/2 струны · Октава (E5)', loops: 2 },
+    7: { text: '7-й лад · 1/3 струны · Октава + квинта (B5)', loops: 3 },
+    5: { text: '5-й лад · 1/4 струны · Две октавы (E6)', loops: 4 }
+  };
+
+  function triggerHarmonic(fret) {
+    if (window.PinkAudio) window.PinkAudio.playHarmonic(fret);
+    var info = harmonicMeta[fret] || harmonicMeta[12];
+    if (harmonicStatus) harmonicStatus.textContent = '♪ Звучит: ' + info.text;
+
+    document.querySelectorAll('[data-fret]').forEach(function (el) {
+      el.classList.toggle('is-ringing', Number(el.getAttribute('data-fret')) === fret);
+    });
+
+    if (harmonicWavePath) {
+      var x0 = 48, x1 = 1072, y = 58, segs = info.loops;
+      var step = (x1 - x0) / segs;
+      var d = 'M' + x0 + ' ' + y;
+      for (var i = 0; i < segs; i++) {
+        var cx = x0 + i * step + step / 2;
+        var cy = y + (i % 2 === 0 ? -26 : 26);
+        var ex = x0 + (i + 1) * step;
+        d += ' Q' + cx.toFixed(1) + ' ' + cy + ' ' + ex.toFixed(1) + ' ' + y;
+      }
+      harmonicWavePath.setAttribute('d', d);
+      harmonicWavePath.setAttribute('opacity', '0.95');
+    }
+
+    setTimeout(function () {
+      document.querySelectorAll('[data-fret]').forEach(function (el) { el.classList.remove('is-ringing'); });
+    }, 900);
+  }
+
+  document.querySelectorAll('[data-fret]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      triggerHarmonic(Number(el.getAttribute('data-fret')));
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerHarmonic(Number(el.getAttribute('data-fret')));
+      }
+    });
+  });
+
+  // ===== SLIDE 10: SYSTEM SWITCHER =====
+  function selectSystem(sysKey) {
+    var data = SYSTEMS[sysKey];
+    if (!data) return;
+    document.querySelectorAll('.sys-tab').forEach(function (t) {
+      t.setAttribute('aria-pressed', String(t.getAttribute('data-sys') === sysKey));
+    });
+    var summary = document.getElementById('sysSummary');
+    if (summary) summary.textContent = data.summary;
+
+    document.querySelectorAll('#sysGrid .sys-card').forEach(function (card) {
+      var k = card.getAttribute('data-key');
+      var entry = data.keys[k];
+      if (!entry) return;
+      var sw = card.querySelector('.sys-swatch');
+      var nm = card.querySelector('.sys-color-name');
+      if (sw) sw.style.background = entry.color;
+      if (nm) nm.textContent = entry.label;
+    });
+  }
+
+  document.querySelectorAll('.sys-tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      selectSystem(tab.getAttribute('data-sys'));
+    });
+  });
+
+  // ===== SLIDE 14: 7 PINK STRINGS & LIVE WAVE CANVAS =====
+  var waveCanvas = document.getElementById('stringsWaveCanvas');
+  var waveCtx = waveCanvas ? waveCanvas.getContext('2d') : null;
+  var activeWaves = [];
+  var waveAnimId = null;
+
+  function resizeWaveCanvas() {
+    if (!waveCanvas) return;
+    var rect = waveCanvas.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      waveCanvas.width = rect.width;
+      waveCanvas.height = rect.height;
+    }
+  }
+
+  function spawnWave(color, rowIdx) {
+    if (reducedMotion || !waveCanvas || !waveCtx) return;
+    resizeWaveCanvas();
+    var h = waveCanvas.height || 420;
+    var y = ((rowIdx + 0.5) / 7) * h;
+    activeWaves.push({ color: color, y: y, t: 0 });
+    if (!waveAnimId) drawWaves();
+  }
+
+  function drawWaves() {
+    if (!waveCanvas || !waveCtx) return;
+    var w = waveCanvas.width;
+    var h = waveCanvas.height;
+    waveCtx.clearRect(0, 0, w, h);
+
+    for (var i = activeWaves.length - 1; i >= 0; i--) {
+      var wv = activeWaves[i];
+      wv.t += 0.035;
+      if (wv.t >= 1) {
+        activeWaves.splice(i, 1);
+        continue;
+      }
+      var alpha = (1 - wv.t) * 0.55;
+      var amp = (1 - wv.t) * 18;
+      waveCtx.save();
+      waveCtx.globalAlpha = alpha;
+      waveCtx.strokeStyle = wv.color;
+      waveCtx.lineWidth = 3;
+      waveCtx.beginPath();
+      for (var x = 0; x <= w; x += 12) {
+        var dy = Math.sin(x * 0.022 - wv.t * 14) * amp * Math.sin((x / w) * Math.PI);
+        if (x === 0) waveCtx.moveTo(x, wv.y + dy);
+        else waveCtx.lineTo(x, wv.y + dy);
+      }
+      waveCtx.stroke();
+      waveCtx.restore();
+    }
+
+    if (activeWaves.length > 0) {
+      waveAnimId = requestAnimationFrame(drawWaves);
+    } else {
+      waveAnimId = null;
+    }
+  }
+
+  function pluckPinkString(idx) {
+    if (window.PinkAudio) window.PinkAudio.playChord(idx);
+    var btns = document.querySelectorAll('.pink-string-btn');
+    var btn = btns[idx];
+    if (!btn) return;
+    btn.classList.remove('is-plucked');
+    void btn.offsetWidth;
+    btn.classList.add('is-plucked');
+    var color = (window.PinkAudio && window.PinkAudio.CHORDS[idx]) ? window.PinkAudio.CHORDS[idx].hex : '#F8BAC5';
+    spawnWave(color, idx);
+    setTimeout(function () { btn.classList.remove('is-plucked'); }, 650);
+  }
+
+  document.querySelectorAll('.pink-string-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      pluckPinkString(Number(btn.getAttribute('data-chord-idx')));
+    });
+  });
+
+  // ===== SLIDE 15: LIVE SCORE =====
+  var scorePlayBtn = document.getElementById('scorePlayBtn');
+  var scorePlayLabel = document.getElementById('scorePlayLabel');
+  var scoreNow = document.getElementById('scoreNow');
+  var scoreBars = Array.prototype.slice.call(document.querySelectorAll('#scoreBars .score-bar'));
+
+  function highlightScoreBar(idx, isPlaying) {
+    scoreBars.forEach(function (bar, i) {
+      bar.classList.toggle('is-active', i === idx);
+    });
+    if (scorePlayLabel) {
+      scorePlayLabel.textContent = isPlaying ? 'Остановить мелодию' : 'Сыграть всю мелодию';
+    }
+    if (scoreNow) {
+      if (idx >= 0 && window.PinkAudio && window.PinkAudio.CHORDS[idx]) {
+        var ch = window.PinkAudio.CHORDS[idx];
+        scoreNow.textContent = '♪ Такт ' + (idx + 1) + ' / 7 · ' + ch.name + ' (' + ch.hex + ')';
+      } else {
+        scoreNow.textContent = 'Нажми «Сыграть» или кликни на любой такт';
+      }
+    }
+  }
+
+  if (window.PinkAudio) {
+    window.PinkAudio.onScoreStep(highlightScoreBar);
+  }
+
+  if (scorePlayBtn) {
+    scorePlayBtn.addEventListener('click', function () {
+      if (window.PinkAudio) window.PinkAudio.toggleScore();
+    });
+  }
+
+  scoreBars.forEach(function (bar) {
+    bar.addEventListener('click', function () {
+      var idx = Number(bar.getAttribute('data-score-idx'));
+      if (window.PinkAudio) {
+        if (window.PinkAudio.isScorePlaying()) window.PinkAudio.stopScore();
+        window.PinkAudio.playChord(idx);
+      }
+      highlightScoreBar(idx, false);
+    });
+  });
+
+  // ===== SLIDE 20: FINAL CHORD & SOURCES MODAL =====
+  var finalChordBtn = document.getElementById('finalChordBtn');
+  if (finalChordBtn) {
+    finalChordBtn.addEventListener('click', function () {
+      if (window.PinkAudio) {
+        window.PinkAudio.playChord(6, { spread: 0.11, velocity: 0.24, duration: 3.8, sparkle: true });
+      }
+    });
+  }
+
+  var sourcesModal = document.getElementById('sourcesModal');
+  var openSourcesBtn = document.getElementById('openSourcesBtn');
+  var closeSourcesBtn = document.getElementById('closeSourcesBtn');
+
+  function setModalOpen(open) {
+    if (!sourcesModal) return;
+    sourcesModal.classList.toggle('is-open', open);
+  }
+
+  if (openSourcesBtn) openSourcesBtn.addEventListener('click', function () { setModalOpen(true); });
+  if (closeSourcesBtn) closeSourcesBtn.addEventListener('click', function () { setModalOpen(false); });
+  if (sourcesModal) {
+    sourcesModal.addEventListener('click', function (e) {
+      if (e.target === sourcesModal) setModalOpen(false);
+    });
+  }
+
+  // ===== KEYBOARD NAVIGATION =====
+  document.addEventListener('keydown', function (e) {
+    if (sourcesModal && sourcesModal.classList.contains('is-open')) {
+      if (e.key === 'Escape') setModalOpen(false);
+      return;
+    }
+
+    var tag = (e.target && e.target.tagName) || '';
+    var isButton = tag === 'BUTTON' || tag === 'A';
+
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      goToSlide(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      goToSlide(current - 1);
+    } else if (e.key === ' ' && !isButton) {
+      e.preventDefault();
+      goToSlide(current + 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      goToSlide(1);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      goToSlide(total);
+    } else if (e.key === 'n' || e.key === 'N' || e.key === 'т' || e.key === 'Т') {
+      toggleNotes();
+    } else if (e.key === 'f' || e.key === 'F' || e.key === 'а' || e.key === 'А') {
+      toggleFullscreen();
+    } else if (current === 14 && e.key >= '1' && e.key <= '7') {
+      pluckPinkString(Number(e.key) - 1);
+    }
+  });
+
+  // ===== INIT FROM HASH / QUERY =====
+
+  function fitStage() {
+    var stage = document.getElementById('stage');
+    if (!stage) return;
+    var scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = 'scale(' + scale + ')';
+  }
+  fitStage();
+  window.addEventListener('resize', fitStage);
+  window.addEventListener('orientationchange', fitStage);
+  document.addEventListener('fullscreenchange', fitStage);
+  document.addEventListener('webkitfullscreenchange', fitStage);
+
+  var initialSlide = 1;
+  var params = new URLSearchParams(window.location.search);
+  if (params.get('slide')) {
+    initialSlide = Number(params.get('slide')) || 1;
+  } else if (window.location.hash && window.location.hash.indexOf('#slide-') === 0) {
+    initialSlide = Number(window.location.hash.replace('#slide-', '')) || 1;
+  }
+  goToSlide(initialSlide);
+  if (params.get('evo')) setEvoStep(Math.max(1, Math.min(4, Number(params.get('evo')) || 1)));
+  if (params.get('ct')) setCtesiasStep(Math.max(1, Math.min(4, Number(params.get('ct')) || 1)));
+
+  // Expose helper for QA / direct jump
+  window.PresentationAPI = {
+    goToSlide: goToSlide,
+    setEvoStep: setEvoStep,
+    setCtesiasStep: setCtesiasStep,
+    selectSystem: selectSystem
+  };
+})();
+
+  </script>
+</body>
+</html>
